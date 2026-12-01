@@ -6,6 +6,8 @@ Languages: de (root), en, bg. Texts live in T below.
 """
 import html, os
 from texts_i18n import T_EXTRA, FORMAL
+from legal_texts import LEGAL
+import re
 
 DOMAIN = "https://upliftinlife.com"
 LANGS = ["de", "en", "bg", "es", "fr", "it", "pl", "nl", "ro", "el", "ru", "uk", "tr", "sr"]
@@ -134,6 +136,13 @@ T = {
 }
 
 T.update(T_EXTRA)
+# Stiege legal pages (30.11.2026): only in the languages the app has them in so far; the others link to English
+LEGAL_T = {
+ "de": {"terms": "Nutzungsbedingungen", "privacy": "Datenschutzerklärung", "updated": "Zuletzt aktualisiert"},
+ "en": {"terms": "Terms of Use", "privacy": "Privacy Policy", "updated": "Last updated"},
+ "bg": {"terms": "Условия за ползване", "privacy": "Политика за поверителност", "updated": "Последна актуализация"},
+}
+LEGAL_LANGS = [l for l in ["de", "en", "bg"]]
 for _l, _o in FORMAL.items(): T[_l].update(_o)
 
 CSS = """:root{--bg:#fbf7ef;--paper:#fff;--ink:#1d2433;--mut:#5d6575;--line:#e8e1d3;--brand:#24508f;--ac:#2f63b0;--sun:#f2b632;--tint:#eef3fb;
@@ -186,13 +195,14 @@ def esc(s): return html.escape(s, quote=True)
 
 def tx(s): return esc(s).replace("A1–C1", '<span style="white-space:nowrap">A1–C1</span>')
 
-def page(lang, path, title, desc, body):
-    """path: '' for home, 'stiege/', 'impressum/'"""
+def page(lang, path, title, desc, body, langs_only=None):
+    """path: '' for home, 'stiege/', 'impressum/'; langs_only: the languages this page exists in"""
     t = T[lang]
+    LANGS_HERE = langs_only or LANGS
     depth = (PREFIX[lang] + path).count("/")
     up = "../" * depth
-    alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{DOMAIN}/{PREFIX[l]}{path}">' for l in LANGS)
-    langs = "".join(f'<a href="{up}{PREFIX[l]}{path}" lang="{l}" hreflang="{l}"{" aria-current=\"page\"" if l == lang else ""}>{LANG_NAME[l]}</a>' for l in ORDER)
+    alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{DOMAIN}/{PREFIX[l]}{path}">' for l in LANGS_HERE)
+    langs = "".join(f'<a href="{up}{PREFIX[l]}{path}" lang="{l}" hreflang="{l}"{" aria-current=\"page\"" if l == lang else ""}>{LANG_NAME[l]}</a>' for l in ORDER if l in LANGS_HERE)
     icon = "stiege-192.png" if path.startswith("stiege") else "stiege-192.png"
     return f"""<!doctype html>
 <html lang="{lang}">
@@ -237,8 +247,35 @@ def stiege(lang):
 <section><h2>{esc(t['s_feat_h2'])}</h2><div class="grid3">{feats}</div></section>
 <section><div class="box"><h2>{esc(t['s_name'])}</h2><p>{esc(t['s_name_txt'])}</p></div></section>
 <section><h2>{esc(t['s_free_h2'])}</h2><p>{esc(t['s_free_txt'])}</p></section>
-<section><p class="note">{esc(t['s_note'])}</p></section>"""
+<section><p class="note">{esc(t['s_note'])}</p><p class="note">{legal_links(lang, up)}</p></section>"""
     return page(lang, "stiege/", t["s_title"], t["s_desc"], body)
+
+def legal_links(lang, up):
+    ll = lang if lang in LEGAL_LANGS else "en"
+    return " · ".join(f'<a href="{up}{PREFIX[ll]}stiege/{k}/">{esc(LEGAL_T[ll][k])}</a>' for k in ("terms", "privacy"))
+
+def legal_inline(line):
+    s = esc(line)
+    s = re.sub(r"^\*\*(.+?)\*\*", r"<b>\1</b>", s)
+    s = s.replace("support@upliftinlife.com", '<a href="mailto:support@upliftinlife.com">support@upliftinlife.com</a>')
+    for host in ("www.ombudsstelle.at", "dsb.gv.at"):
+        s = s.replace(host, f'<a href="https://{host}/">{host}</a>')
+    return s
+
+def legal(lang, key):
+    lt = LEGAL_T[lang]; up = "../" * (PREFIX[lang] + f"stiege/{key}/").count("/")
+    out, in_list = [], False
+    for line in [x.strip() for x in LEGAL[lang][key].split("\n") if x.strip()]:
+        if line.startswith("- "):
+            if not in_list: out.append("<ul>"); in_list = True
+            out.append(f"<li>{legal_inline(line[2:])}</li>"); continue
+        if in_list: out.append("</ul>"); in_list = False
+        out.append(f"<h3>{legal_inline(line[3:])}</h3>" if line.startswith("## ") else f"<p>{legal_inline(line)}</p>")
+    if in_list: out.append("</ul>")
+    other = "privacy" if key == "terms" else "terms"
+    body = f"""<section class="hero legal"><div class="eyebrow">Stiege</div><h1>{esc(lt[key])}</h1><p class="note">{esc(lt['updated'])}: {LEGAL[lang]['date']} · <a href="{up}{PREFIX[lang]}stiege/{other}/">{esc(lt[other])}</a></p>
+{"".join(out)}</section>"""
+    return page(lang, f"stiege/{key}/", f"Stiege · {lt[key]}", f"Stiege: {lt[key]}", body, langs_only=LEGAL_LANGS)
 
 def impressum(lang):
     t = T[lang]
@@ -255,9 +292,12 @@ if __name__ == "__main__":
         write(PREFIX[l] + "index.html", home(l))
         write(PREFIX[l] + "stiege/index.html", stiege(l))
         write(PREFIX[l] + "impressum/index.html", impressum(l))
+    for l in LEGAL_LANGS:
+        for k in ("terms", "privacy"):
+            write(PREFIX[l] + f"stiege/{k}/index.html", legal(l, k))
     write("style.css", CSS)
     write("CNAME", "upliftinlife.com\n")
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
-    urls = [f"{DOMAIN}/{PREFIX[l]}{p}" for l in LANGS for p in ("", "stiege/", "impressum/")]
+    urls = [f"{DOMAIN}/{PREFIX[l]}{p}" for l in LANGS for p in ("", "stiege/", "impressum/")] + [f"{DOMAIN}/{PREFIX[l]}stiege/{k}/" for l in LEGAL_LANGS for k in ("terms", "privacy")]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     print("built", len(urls), "pages")
