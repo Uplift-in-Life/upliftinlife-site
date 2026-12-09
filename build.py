@@ -145,24 +145,31 @@ LEGAL_T = {
 LEGAL_LANGS = [l for l in ["de", "en", "bg"]]
 for _l, _o in FORMAL.items(): T[_l].update(_o)
 
-CSS = """:root{--bg:#fbf7ef;--paper:#fff;--ink:#1d2433;--mut:#5d6575;--line:#e8e1d3;--brand:#24508f;--ac:#2f63b0;--sun:#f2b632;--tint:#eef3fb;
+CSS = """:root{--bg:#fff;--paper:#f4f7f7;--ink:#1f2a2e;--mut:#55636a;--line:#e1e8e8;--brand:#036462;--ac:#036462;--sun:#ff6b4a;--tint:#e6f1f0;
 --body:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif}
-@media (prefers-color-scheme:dark){:root{--bg:#121722;--paper:#1a2130;--ink:#eef1f7;--mut:#a3acbd;--line:#2a3344;--brand:#9bbcf0;--ac:#8fb3ef;--tint:#1e2a40;color-scheme:dark}}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1a1b;--paper:#172526;--ink:#eef3f3;--mut:#a4b3b5;--line:#263739;--brand:#7fd1ca;--ac:#7fd1ca;--tint:#1b3133;color-scheme:dark}}
+.stiege{--bg:#fbf7ef;--paper:#fff;--ink:#1d2433;--mut:#5d6575;--line:#e8e1d3;--brand:#24508f;--ac:#2f63b0;--sun:#f2b632;--tint:#eef3fb}
+@media (prefers-color-scheme:dark){.stiege{--bg:#121722;--paper:#1a2130;--ink:#eef1f7;--mut:#a3acbd;--line:#2a3344;--brand:#9bbcf0;--ac:#8fb3ef;--tint:#1e2a40}}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body)}
 a{color:var(--ac)}img{max-width:100%;display:block}
 .w{max-width:1000px;margin:0 auto;padding-inline:max(18px,env(safe-area-inset-left,0px))}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:18px}
-.brand{white-space:nowrap;font-weight:900;font-size:20px;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
-.brand span{color:var(--sun)}
+.brand{display:block;flex:none;line-height:0}
+.brand img{height:44px;width:auto}
+@media (max-width:480px){.brand img{height:34px}}
+@media (max-width:380px){.brand img{height:30px}}
+.flogo{display:flex;align-items:center;gap:12px}
+.flogo img{height:28px;width:auto}
 details.lang{position:relative}
-details.lang summary{list-style:none;cursor:pointer;font-size:15px;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:var(--paper)}
+details.lang summary{list-style:none;cursor:pointer;white-space:nowrap;font-size:15px;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:var(--paper)}
 details.lang summary::-webkit-details-marker{display:none}
 details.lang div{position:absolute;right:0;top:calc(100% + 6px);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:6px;display:grid;grid-template-columns:1fr 1fr;width:max-content;max-width:calc(100vw - 36px);z-index:5;box-shadow:0 10px 30px rgba(0,0,0,.12)}
 details.lang a{padding:7px 12px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:15px}
 details.lang a[aria-current]{color:var(--brand);font-weight:700}
 details.lang a:hover{background:var(--tint)}
 .eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ac)}
+body:not(.stiege) .eyebrow::before{content:"";display:inline-block;width:22px;height:3px;border-radius:2px;background:var(--sun);vertical-align:middle;margin:-2px 10px 0 0}
 h1{font-size:clamp(34px,6vw,58px);line-height:1.05;font-weight:900;letter-spacing:-.02em;margin:10px 0 16px;text-wrap:balance}
 h2{font-size:clamp(24px,3.4vw,32px);line-height:1.2;margin:0 0 20px;text-wrap:balance}
 h3{margin:0 0 6px;font-size:19px}
@@ -177,6 +184,7 @@ section{padding-block:40px}
 .card p{margin:0}
 .pill{display:inline-block;font-size:13px;font-weight:700;color:var(--brand);background:var(--tint);border-radius:999px;padding:3px 10px;align-self:flex-start}
 .btn{display:inline-block;margin-top:auto;align-self:flex-start;background:var(--brand);color:#fff;text-decoration:none;font-weight:700;border-radius:12px;padding:10px 16px}
+.btn:hover{filter:brightness(1.12)}
 @media (prefers-color-scheme:dark){.btn{color:#0f1420}}
 .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
 .grid3 div{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px}
@@ -203,7 +211,9 @@ def page(lang, path, title, desc, body, langs_only=None):
     up = "../" * depth
     alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{DOMAIN}/{PREFIX[l]}{path}">' for l in LANGS_HERE)
     langs = "".join(f'<a href="{up}{PREFIX[l]}{path}" lang="{l}" hreflang="{l}"{" aria-current=\"page\"" if l == lang else ""}>{LANG_NAME[l]}</a>' for l in ORDER if l in LANGS_HERE)
-    icon = "stiege-192.png" if path.startswith("stiege") else "stiege-192.png"
+    is_stiege = path.startswith("stiege")
+    icons = f'<link rel="icon" href="{up}img/stiege-192.png">' if is_stiege else f'<link rel="icon" href="{up}favicon.svg" type="image/svg+xml"><link rel="icon" href="{up}img/uil-32.png" sizes="32x32"><link rel="apple-touch-icon" href="{up}img/uil-180.png">'
+    logo = f'<picture><source srcset="{up}img/uil-logo-dark.svg" media="(prefers-color-scheme:dark)"><img src="{up}img/uil-logo.svg" alt="Uplift in Life" width="213" height="44"></picture>' 
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -215,15 +225,15 @@ def page(lang, path, title, desc, body, langs_only=None):
 {alts}
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
-<meta name="theme-color" content="#24508f">
-<link rel="icon" href="{up}img/{icon}">
+<meta name="theme-color" content="{"#24508f" if is_stiege else "#036462"}">
+{icons}
 <link rel="stylesheet" href="{up}style.css">
 </head>
-<body>
+<body{' class="stiege"' if is_stiege else ""}>
 <div class="w">
-<header><a class="brand" href="{up}{PREFIX[lang]}">Uplift in Life<span>.</span></a><details class="lang"><summary>🌐 {LANG_NAME[lang]} ▾</summary><div>{langs}</div></details></header>
+<header><a class="brand" href="{up}{PREFIX[lang]}">{logo}</a><details class="lang"><summary>🌐 {LANG_NAME[lang]} ▾</summary><div>{langs}</div></details></header>
 {body}
-<footer><div>© 2026 Uplift in Life · Wien</div><div><a href="{up}{PREFIX[lang]}">{t['home']}</a> · <a href="{up}{PREFIX[lang]}stiege/">Stiege</a> · <a href="https://macrolia.app/">Macrolia</a> · <a href="{up}{PREFIX[lang]}impressum/">{t['imprint']}</a></div></footer>
+<footer><div class="flogo"><picture><source srcset="{up}img/uil-symbol-dark.svg" media="(prefers-color-scheme:dark)"><img src="{up}img/uil-symbol.svg" alt="" width="29" height="28"></picture><span>© 2026 Uplift in Life · Wien</span></div><div><a href="{up}{PREFIX[lang]}">{t['home']}</a> · <a href="{up}{PREFIX[lang]}stiege/">Stiege</a> · <a href="https://macrolia.app/">Macrolia</a> · <a href="{up}{PREFIX[lang]}impressum/">{t['imprint']}</a></div></footer>
 </div>
 </body>
 </html>
@@ -296,7 +306,7 @@ if __name__ == "__main__":
         for k in ("terms", "privacy"):
             write(PREFIX[l] + f"stiege/{k}/index.html", legal(l, k))
     write("style.css", CSS)
-    write("CNAME", "upliftinlife.com\n")
+    write("CNAME", "upliftinlife.com\n")  # img/uil-*.svg|png and favicon.svg are brand files, not generated here
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
     urls = [f"{DOMAIN}/{PREFIX[l]}{p}" for l in LANGS for p in ("", "stiege/", "impressum/")] + [f"{DOMAIN}/{PREFIX[l]}stiege/{k}/" for l in LEGAL_LANGS for k in ("terms", "privacy")]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
