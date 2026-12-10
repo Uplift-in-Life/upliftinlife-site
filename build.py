@@ -7,6 +7,7 @@ Languages: de (root), en, bg. Texts live in T below.
 import html, os
 from texts_i18n import T_EXTRA, FORMAL
 from legal_texts import LEGAL
+from texts_services import SERVICES
 import re
 
 DOMAIN = "https://upliftinlife.com"
@@ -144,6 +145,7 @@ LEGAL_T = {
 }
 LEGAL_LANGS = [l for l in ["de", "en", "bg"]]
 for _l, _o in FORMAL.items(): T[_l].update(_o)
+for _l, _o in SERVICES.items(): T[_l].update(_o)
 
 CSS = """:root{--bg:#fff;--paper:#f4f7f7;--ink:#1f2a2e;--mut:#55636a;--line:#e1e8e8;--brand:#036462;--ac:#036462;--sun:#ff6b4a;--tint:#e6f1f0;
 --body:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif}
@@ -197,6 +199,15 @@ section{padding-block:40px}
 .note{font-size:14px;color:var(--mut);border-top:1px solid var(--line);padding-top:16px}
 footer{border-top:1px solid var(--line);padding-block:24px;color:var(--mut);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
 footer a{color:var(--mut)}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px;margin-top:24px}
+.svc>div{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;transition:border-color .2s,transform .2s}
+.svc>div:hover{border-color:var(--brand);transform:translateY(-2px)}
+.svc svg{width:52px;height:52px;padding:13px;border-radius:14px;background:var(--tint);color:var(--brand);display:block}
+.svc p{margin:0;color:var(--mut);font-size:16px}
+.cta{margin-top:18px;background:var(--tint);border-radius:18px;padding:20px 22px;display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;justify-content:space-between}
+.cta p{margin:0;font-weight:600}
+.cta .btn{margin-top:0;align-self:center}
+#services{scroll-margin-top:16px}
 """
 
 def esc(s): return html.escape(s, quote=True)
@@ -233,21 +244,33 @@ def page(lang, path, title, desc, body, langs_only=None):
 <div class="w">
 <header><a class="brand" href="{up}{PREFIX[lang]}">{logo}</a><details class="lang"><summary>🌐 {LANG_NAME[lang]} ▾</summary><div>{langs}</div></details></header>
 {body}
-<footer><div class="flogo"><picture><source srcset="{up}img/uil-symbol-dark.svg" media="(prefers-color-scheme:dark)"><img src="{up}img/uil-symbol.svg" alt="" width="29" height="28"></picture><span>© 2026 Uplift in Life · Wien</span></div><div><a href="{up}{PREFIX[lang]}">{t['home']}</a> · <a href="{up}{PREFIX[lang]}stiege/">Stiege</a> · <a href="https://macrolia.app/">Macrolia</a> · <a href="{up}{PREFIX[lang]}impressum/">{t['imprint']}</a></div></footer>
+<footer><div class="flogo"><picture><source srcset="{up}img/uil-symbol-dark.svg" media="(prefers-color-scheme:dark)"><img src="{up}img/uil-symbol.svg" alt="" width="29" height="28"></picture><span>© 2026 Uplift in Life · Wien</span></div><div><a href="{up}{PREFIX[lang]}">{t['home']}</a> · <a href="{up}{PREFIX[lang]}stiege/">Stiege</a> · <a href="https://macrolia.app/">Macrolia</a> · <a href="{up}{PREFIX[lang]}#services">{t['svc_nav']}</a> · <a href="{up}{PREFIX[lang]}impressum/">{t['imprint']}</a></div></footer>
 </div>
 </body>
 </html>
 """
 
+_SV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+ICONS = [  # website, booking, social media, custom software
+ _SV + '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M3 8h18M8 21h8M12 17v4"/></svg>',
+ _SV + '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15.5l2 2 4-4"/></svg>',
+ _SV + '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.8A8 8 0 1 1 21 12z"/><path d="M12 15.5s-3.5-2-3.5-4.2a1.9 1.9 0 0 1 3.5-1 1.9 1.9 0 0 1 3.5 1c0 2.2-3.5 4.2-3.5 4.2z"/></svg>',
+ _SV + '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg>',
+]
+
 def home(lang):
     t = T[lang]; up = "../" * PREFIX[lang].count("/")
     vals = "".join(f"<div><h3>{esc(a)}</h3><p>{esc(b)}</p></div>" for a, b in t["values"])
+    svcs = "".join(f"<div>{ICONS[i]}<span><h3>{esc(a)}</h3><p>{esc(b)}</p></span></div>" for i, (a, b) in enumerate(t["svc"]))
     body = f"""<section class="hero"><div class="eyebrow">{esc(t['home_eyebrow'])}</div><h1>{esc(t['home_h1'])}</h1><p class="lead">{esc(t['home_lead'])}</p></section>
 <section><h2>{esc(t['apps_h2'])}</h2><div class="apps">
 <div class="card"><div class="top"><img src="{up}img/stiege-256.webp" alt="" width="64" height="64"><div><h3>Stiege</h3><p class="tag">{tx(t['stiege_tag'])}</p></div></div><span class="pill">{esc(t['soon'])}</span><p>{esc(t['stiege_txt'])}</p><a class="btn" href="stiege/">{esc(t['more'])}</a></div>
 <div class="card"><div class="top"><img src="{up}img/macrolia-192.png" alt="" width="64" height="64"><div><h3>Macrolia</h3><p class="tag">{esc(t['macrolia_tag'])}</p></div></div><span class="pill">{esc(t['soon'])}</span><p>{esc(t['macrolia_txt'])}</p><a class="btn" href="https://macrolia.app/{'' if lang=='en' else lang+'/'}">macrolia.app</a></div>
 </div></section>
-<section><h2>{esc(t['values_h2'])}</h2><div class="grid3">{vals}</div></section>"""
+<section><h2>{esc(t['values_h2'])}</h2><div class="grid3">{vals}</div></section>
+<section id="services"><div class="eyebrow">{esc(t['svc_eyebrow'])}</div><h2 style="margin-top:8px">{esc(t['svc_h2'])}</h2><p class="lead">{esc(t['svc_lead'])}</p>
+<div class="svc">{svcs}</div>
+<div class="cta"><p>{esc(t['svc_cta'])}</p><a class="btn" href="mailto:support@upliftinlife.com">{esc(t['svc_btn'])}</a></div></section>"""
     return page(lang, "", t["home_title"], t["home_desc"], body)
 
 def stiege(lang):
