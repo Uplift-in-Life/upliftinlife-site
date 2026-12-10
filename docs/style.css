@@ -50,3 +50,12 @@ section{padding-block:40px}
 .note{font-size:14px;color:var(--mut);border-top:1px solid var(--line);padding-top:16px}
 footer{border-top:1px solid var(--line);padding-block:24px;color:var(--mut);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
 footer a{color:var(--mut)}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px;margin-top:24px}
+.svc>div{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;transition:border-color .2s,transform .2s}
+.svc>div:hover{border-color:var(--brand);transform:translateY(-2px)}
+.svc svg{width:52px;height:52px;padding:13px;border-radius:14px;background:var(--tint);color:var(--brand);display:block}
+.svc p{margin:0;color:var(--mut);font-size:16px}
+.cta{margin-top:18px;background:var(--tint);border-radius:18px;padding:20px 22px;display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;justify-content:space-between}
+.cta p{margin:0;font-weight:600}
+.cta .btn{margin-top:0;align-self:center}
+#services{scroll-margin-top:16px}
