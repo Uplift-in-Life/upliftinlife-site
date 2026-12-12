@@ -137,13 +137,24 @@ T = {
 }
 
 T.update(T_EXTRA)
-# Stiege legal pages (30.11.2026): only in the languages the app has them in so far; the others link to English
+# Stiege legal pages: in all 14 languages of the app (texts in legal_texts.py, copied from the app)
 LEGAL_T = {
  "de": {"terms": "Nutzungsbedingungen", "privacy": "Datenschutzerklärung", "updated": "Zuletzt aktualisiert"},
  "en": {"terms": "Terms of Use", "privacy": "Privacy Policy", "updated": "Last updated"},
  "bg": {"terms": "Условия за ползване", "privacy": "Политика за поверителност", "updated": "Последна актуализация"},
+ "es": {"terms": "Condiciones de uso", "privacy": "Política de privacidad", "updated": "Última actualización"},
+ "fr": {"terms": "Conditions d’utilisation", "privacy": "Politique de confidentialité", "updated": "Dernière mise à jour"},
+ "it": {"terms": "Condizioni d’uso", "privacy": "Informativa sulla privacy", "updated": "Ultimo aggiornamento"},
+ "pl": {"terms": "Warunki korzystania", "privacy": "Polityka prywatności", "updated": "Ostatnia aktualizacja"},
+ "nl": {"terms": "Gebruiksvoorwaarden", "privacy": "Privacyverklaring", "updated": "Laatst bijgewerkt"},
+ "ro": {"terms": "Condiții de utilizare", "privacy": "Politica de confidențialitate", "updated": "Ultima actualizare"},
+ "el": {"terms": "Όροι χρήσης", "privacy": "Πολιτική απορρήτου", "updated": "Τελευταία ενημέρωση"},
+ "ru": {"terms": "Условия использования", "privacy": "Политика конфиденциальности", "updated": "Последнее обновление"},
+ "uk": {"terms": "Умови використання", "privacy": "Політика конфіденційності", "updated": "Останнє оновлення"},
+ "tr": {"terms": "Kullanım Koşulları", "privacy": "Gizlilik Politikası", "updated": "Son güncelleme"},
+ "sr": {"terms": "Uslovi korišćenja", "privacy": "Politika privatnosti", "updated": "Poslednja izmena"},
 }
-LEGAL_LANGS = [l for l in ["de", "en", "bg"]]
+LEGAL_LANGS = [l for l in LANGS if l in LEGAL]
 for _l, _o in FORMAL.items(): T[_l].update(_o)
 for _l, _o in SERVICES.items(): T[_l].update(_o)
 
@@ -306,7 +317,7 @@ def legal(lang, key):
         out.append(f"<h3>{legal_inline(line[3:])}</h3>" if line.startswith("## ") else f"<p>{legal_inline(line)}</p>")
     if in_list: out.append("</ul>")
     other = "privacy" if key == "terms" else "terms"
-    body = f"""<section class="hero legal"><div class="eyebrow">Stiege</div><h1>{esc(lt[key])}</h1><p class="note">{esc(lt['updated'])}: {LEGAL[lang]['date']} · <a href="{up}{PREFIX[lang]}stiege/{other}/">{esc(lt[other])}</a></p>
+    body = f"""<section class="hero legal"><div class="eyebrow" lang="de">Stiege</div><h1>{esc(lt[key])}</h1><p class="note">{esc(lt['updated'])}: {LEGAL[lang][key + '_date']} · <a href="{up}{PREFIX[lang]}stiege/{other}/">{esc(lt[other])}</a></p>
 {"".join(out)}</section>"""
     return page(lang, f"stiege/{key}/", f"Stiege · {lt[key]}", f"Stiege: {lt[key]}", body, langs_only=LEGAL_LANGS)
 
