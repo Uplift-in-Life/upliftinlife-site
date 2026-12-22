@@ -1,0 +1,11 @@
+{
+  "aiBase": "",
+  "audioBase": "",
+  "minVersion": 0,
+  "recommendVersion": 0,
+  "banner": null,
+  "aiPause": {},
+  "paymentMessage": true,
+  "review": { "on": false, "afterTasks": 20, "everyDays": 120 },
+  "fixes": []
+}
