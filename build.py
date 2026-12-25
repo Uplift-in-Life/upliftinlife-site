@@ -25,7 +25,7 @@ T = {
   "home_lead": "Uplift in Life ist ein kleines App-Studio in Wien. Jede App macht eine Sache gründlich: einfach zu bedienen, ohne Werbung, in vielen Sprachen.",
   "apps_h2": "Unsere Apps",
   "macrolia_tag": "Kalorien & Makros",
-  "macrolia_txt": "Genaue Kalorien und Makros vom Etikett, mit Ihren Rezepten, Portionen und Zielen.",
+  "macrolia_txt": "Genaue Kalorien und Makros vom Etikett, mit Ihren Rezepten und Portionen, damit Sie Ihr Wunschgewicht erreichen und halten.",
   "stiege_tag": "Hilft Ihnen bei der Vorbereitung auf die ÖSD-Prüfung A1–C1",
   "stiege_txt": "Gleicher Aufbau, gleiche Aufgabentypen, gleiche Zeit wie bei der ÖSD-Prüfung. Die Texte sind neu.",
   "soon": "Bald bei Google Play",
@@ -64,7 +64,7 @@ T = {
   "home_lead": "Uplift in Life is a small app studio in Vienna. Each app does one thing well: easy to use, no ads, many languages.",
   "apps_h2": "Our apps",
   "macrolia_tag": "Calories & macros",
-  "macrolia_txt": "Accurate calories and macros from the label, with your recipes, portions and goals.",
+  "macrolia_txt": "Accurate calories and macros from the label, with your recipes and portions, so you reach the weight you want and keep it.",
   "stiege_tag": "Helps you prepare for the ÖSD exam A1–C1",
   "stiege_txt": "Same structure, same task types, same time as the ÖSD exam. The texts are new.",
   "soon": "Coming soon to Google Play",
@@ -103,7 +103,7 @@ T = {
   "home_lead": "Uplift in Life е малко студио за приложения във Виена. Всяко приложение прави едно нещо добре: лесно за ползване, без реклами, на много езици.",
   "apps_h2": "Нашите приложения",
   "macrolia_tag": "Калории и макроси",
-  "macrolia_txt": "Точни калории и макроси от етикета, с твоите рецепти, порции и цели.",
+  "macrolia_txt": "Точни калории и макроси от етикета, с твоите рецепти и порции, за да стигнеш желаното тегло и да го задържиш.",
   "stiege_tag": "Помага ти да се подготвиш за изпита ÖSD A1–C1",
   "stiege_txt": "Същата структура, същите видове задачи и същото време като на изпита ÖSD. Текстовете са нови.",
   "soon": "Скоро в Google Play",
@@ -279,12 +279,12 @@ ICONS = [  # website, booking, social media, custom software
 # Macrolia's video brochure in the Macrolia card (Дани 2026-12-25). The file lives on macrolia.app (one copy for both
 # sites), so a language goes here only once its video is approved AND live there (macrolia-site data/videos.json).
 # MACROLIA_VIDEO_PREVIEW=1 builds a preview with the candidates; never publish such a build.
-MACROLIA_VIDEO = {}
-MACROLIA_VIDEO_PREVIEW = {"bg": "https://macrolia.app/video/broshura-bg-2512-1420.mp4"}
+MACROLIA_VIDEO = {"bg": "https://macrolia.app/video/broshura-bg-2512-1843.mp4"}  # approved 25.12 18:43 (merge only after it is live there)
+MACROLIA_VIDEO_PREVIEW = {}
 VIDEO_BTN = {"bg": ("Гледайте видеото", "Затворете", "Macrolia – видео")}  # formal, like the rest of the BG page
 
 def macrolia_video(lang):
-    v = (MACROLIA_VIDEO_PREVIEW if os.environ.get("MACROLIA_VIDEO_PREVIEW") else MACROLIA_VIDEO).get(lang)
+    v = ({**MACROLIA_VIDEO, **MACROLIA_VIDEO_PREVIEW} if os.environ.get("MACROLIA_VIDEO_PREVIEW") else MACROLIA_VIDEO).get(lang)
     if not v:
         return "", ""
     if lang not in VIDEO_BTN:
