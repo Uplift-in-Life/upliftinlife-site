@@ -59,3 +59,10 @@ footer a{color:var(--mut)}
 .cta p{margin:0;font-weight:600}
 .cta .btn{margin-top:0;align-self:center}
 #services{scroll-margin-top:16px}
+.btns{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px}
+.btns .btn{margin-top:0}
+.btn.sec{background:transparent;color:var(--brand);border:2px solid var(--brand);padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}
+.vdlg{padding:0;border:0;border-radius:18px;background:#000;width:min(92vw,calc(86vh*9/16));max-height:94vh;overflow:visible}
+.vdlg::backdrop{background:rgba(10,20,30,.78)}
+.vdlg video{display:block;width:100%;aspect-ratio:9/16;max-height:94vh;border-radius:18px;background:#000}
+.vdlg .x{position:absolute;top:-14px;right:-14px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:#111;font-size:26px;line-height:40px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3);z-index:1}

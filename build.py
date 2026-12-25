@@ -219,6 +219,13 @@ footer a{color:var(--mut)}
 .cta p{margin:0;font-weight:600}
 .cta .btn{margin-top:0;align-self:center}
 #services{scroll-margin-top:16px}
+.btns{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px}
+.btns .btn{margin-top:0}
+.btn.sec{background:transparent;color:var(--brand);border:2px solid var(--brand);padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}
+.vdlg{padding:0;border:0;border-radius:18px;background:#000;width:min(92vw,calc(86vh*9/16));max-height:94vh;overflow:visible}
+.vdlg::backdrop{background:rgba(10,20,30,.78)}
+.vdlg video{display:block;width:100%;aspect-ratio:9/16;max-height:94vh;border-radius:18px;background:#000}
+.vdlg .x{position:absolute;top:-14px;right:-14px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:#111;font-size:26px;line-height:40px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3);z-index:1}
 """
 
 def esc(s): return html.escape(s, quote=True)
@@ -269,19 +276,47 @@ ICONS = [  # website, booking, social media, custom software
  _SV + '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg>',
 ]
 
+# Macrolia's video brochure in the Macrolia card (Дани 2026-12-25). The file lives on macrolia.app (one copy for both
+# sites), so a language goes here only once its video is approved AND live there (macrolia-site data/videos.json).
+# MACROLIA_VIDEO_PREVIEW=1 builds a preview with the candidates; never publish such a build.
+MACROLIA_VIDEO = {}
+MACROLIA_VIDEO_PREVIEW = {"bg": "https://macrolia.app/video/broshura-bg-2512-1420.mp4"}
+VIDEO_BTN = {"bg": ("Гледайте видеото", "Затворете", "Macrolia – видео")}  # formal, like the rest of the BG page
+
+def macrolia_video(lang):
+    v = (MACROLIA_VIDEO_PREVIEW if os.environ.get("MACROLIA_VIDEO_PREVIEW") else MACROLIA_VIDEO).get(lang)
+    if not v:
+        return "", ""
+    if lang not in VIDEO_BTN:
+        raise SystemExit(f"MACROLIA_VIDEO has '{lang}' but VIDEO_BTN has no texts for it")
+    watch, close, title = VIDEO_BTN[lang]
+    btn = f'<a class="btn sec" href="{esc(v)}" data-open="mvid">{esc(watch)}</a>'
+    # the video file loads only after the tap; one tap outside the video or on × closes and stops it
+    dlg = f"""<dialog id="mvid" class="vdlg" aria-label="{esc(title)}"><button type="button" class="x" aria-label="{esc(close)}">×</button><video controls playsinline preload="none" data-poster="{esc(v[:-4])}.jpg" data-src="{esc(v)}"></video></dialog>
+<script>
+(function(){{var d=document.getElementById("mvid"),v=d.querySelector("video");
+document.querySelector("[data-open=mvid]").addEventListener("click",function(e){{e.preventDefault();if(!v.src){{v.poster=v.dataset.poster;v.src=v.dataset.src}}d.showModal();v.play().catch(function(){{}})}});
+d.addEventListener("click",function(e){{if(e.target===d||e.target.className==="x")d.close()}});
+d.addEventListener("close",function(){{v.pause()}});}})();
+</script>"""
+    return btn, dlg
+
 def home(lang):
     t = T[lang]; up = "../" * PREFIX[lang].count("/")
     vals = "".join(f"<div><h3>{esc(a)}</h3><p>{esc(b)}</p></div>" for a, b in t["values"])
+    vbtn, mdlg = macrolia_video(lang)
+    more = f'<a class="btn" href="https://macrolia.app/{"" if lang=="en" else lang+"/"}">{esc(t["more"])}</a>'
+    mbtns = f'<div class="btns">{more}{vbtn}</div>' if vbtn else more
     svcs = "".join(f"<div>{ICONS[i]}<span><h3>{esc(a)}</h3><p>{esc(b)}</p></span></div>" for i, (a, b) in enumerate(t["svc"]))
     body = f"""<section class="hero"><div class="eyebrow">{esc(t['home_eyebrow'])}</div><h1>{esc(t['home_h1'])}</h1><p class="lead">{esc(t['home_lead'])}</p></section>
 <section><h2>{esc(t['apps_h2'])}</h2><div class="apps">
 <div class="card"><div class="top"><img src="{up}img/stiege-256.webp" alt="" width="64" height="64"><div><h3>Stiege</h3><p class="tag">{tx(t['stiege_tag'])}</p></div></div><span class="pill">{esc(t['soon'])}</span><p>{esc(t['stiege_txt'])}</p><a class="btn" href="stiege/">{esc(t['more'])}</a></div>
-<div class="card"><div class="top"><img src="{up}img/macrolia-192.png" alt="" width="64" height="64"><div><h3>Macrolia</h3><p class="tag">{esc(t['macrolia_tag'])}</p></div></div><span class="pill">{esc(t['soon'])}</span><p>{esc(t['macrolia_txt'])}</p><a class="btn" href="https://macrolia.app/{'' if lang=='en' else lang+'/'}">{esc(t['more'])}</a></div>
+<div class="card"><div class="top"><img src="{up}img/macrolia-192.png" alt="" width="64" height="64"><div><h3>Macrolia</h3><p class="tag">{esc(t['macrolia_tag'])}</p></div></div><span class="pill">{esc(t['soon'])}</span><p>{esc(t['macrolia_txt'])}</p>{mbtns}</div>
 </div></section>
 <section><h2>{esc(t['values_h2'])}</h2><div class="grid3">{vals}</div></section>
 <section id="services"><div class="eyebrow">{esc(t['svc_eyebrow'])}</div><h2 style="margin-top:8px">{esc(t['svc_h2'])}</h2><p class="lead">{esc(t['svc_lead'])}</p>
 <div class="svc">{svcs}</div>
-<div class="cta"><p>{esc(t['svc_cta'])}</p><a class="btn" href="mailto:support@upliftinlife.com">{esc(t['svc_btn'])}</a></div></section>"""
+<div class="cta"><p>{esc(t['svc_cta'])}</p><a class="btn" href="mailto:support@upliftinlife.com">{esc(t['svc_btn'])}</a></div></section>{mdlg}"""
     return page(lang, "", t["home_title"], t["home_desc"], body)
 
 def stiege(lang):
