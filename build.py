@@ -281,7 +281,7 @@ ICONS = [  # website, booking, social media, custom software
 # MACROLIA_VIDEO_PREVIEW=1 builds a preview with the candidates; never publish such a build.
 MACROLIA_VIDEO = {}
 MACROLIA_VIDEO_PREVIEW = {"bg": "https://macrolia.app/video/broshura-bg-2512-1420.mp4"}
-VIDEO_BTN = {"bg": ("Гледайте видеото", "Затворете")}  # formal, like the rest of the BG page
+VIDEO_BTN = {"bg": ("Гледайте видеото", "Затворете", "Macrolia – видео")}  # formal, like the rest of the BG page
 
 def macrolia_video(lang):
     v = (MACROLIA_VIDEO_PREVIEW if os.environ.get("MACROLIA_VIDEO_PREVIEW") else MACROLIA_VIDEO).get(lang)
@@ -289,13 +289,13 @@ def macrolia_video(lang):
         return "", ""
     if lang not in VIDEO_BTN:
         raise SystemExit(f"MACROLIA_VIDEO has '{lang}' but VIDEO_BTN has no texts for it")
-    watch, close = VIDEO_BTN[lang]
-    btn = f'<button type="button" class="btn sec" data-open="mvid">{esc(watch)}</button>'
+    watch, close, title = VIDEO_BTN[lang]
+    btn = f'<a class="btn sec" href="{esc(v)}" data-open="mvid">{esc(watch)}</a>'
     # the video file loads only after the tap; one tap outside the video or on × closes and stops it
-    dlg = f"""<dialog id="mvid" class="vdlg" aria-label="Macrolia"><button type="button" class="x" aria-label="{esc(close)}">×</button><video controls playsinline preload="none" data-src="{esc(v)}"></video></dialog>
+    dlg = f"""<dialog id="mvid" class="vdlg" aria-label="{esc(title)}"><button type="button" class="x" aria-label="{esc(close)}">×</button><video controls playsinline preload="none" data-poster="{esc(v[:-4])}.jpg" data-src="{esc(v)}"></video></dialog>
 <script>
 (function(){{var d=document.getElementById("mvid"),v=d.querySelector("video");
-document.querySelector("[data-open=mvid]").addEventListener("click",function(){{if(!v.src)v.src=v.dataset.src;d.showModal();v.play().catch(function(){{}})}});
+document.querySelector("[data-open=mvid]").addEventListener("click",function(e){{e.preventDefault();if(!v.src){{v.poster=v.dataset.poster;v.src=v.dataset.src}}d.showModal();v.play().catch(function(){{}})}});
 d.addEventListener("click",function(e){{if(e.target===d||e.target.className==="x")d.close()}});
 d.addEventListener("close",function(){{v.pause()}});}})();
 </script>"""
