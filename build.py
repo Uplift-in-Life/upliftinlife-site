@@ -28,8 +28,8 @@ MACROLIA_VIDEO = {
  "de": ("https://macrolia.app/video/broshura-de-2712.mp4", "Macrolia – Video"),
  "en": ("https://macrolia.app/video/broshura-en-2712.mp4", "Macrolia – video"),
 }
-# Off: no button anywhere. Turn on only after a person has really opened all three addresses.
-MACROLIA_VIDEO_ON = False
+# False: no button anywhere. All three films were opened and played through on 28.12.2026.
+MACROLIA_VIDEO_ON = True
 # The services section on the home page and its link at the bottom of every page. False: neither is shown.
 SERVICES_ON = True
 # The services "social media", "promotional videos" and "print design" (the last three in texts_services.py) need a second
