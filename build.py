@@ -377,8 +377,8 @@ v.addEventListener("loadedmetadata",function(){{if(v.videoWidth>v.videoHeight){{
 #   tag: the goal, one sentence, the leading text of the card;
 #   txt: a sentence behind the arrow, or ""; lists: [(heading, lines), …] behind the arrow, always saying what is free and
 #   what needs a subscription
-# Languages in which we have the real start screen of Enchanted Storybook; the others show its icon in the card.
-STORYBOOK_SCREENS = {"bg"}
+# Languages in which we have the real start screen of Enchanted Storybook; a new language without one shows its icon in the card.
+STORYBOOK_SCREENS = set(LANGS)
 
 def apps(lang):
     t = T[lang]
