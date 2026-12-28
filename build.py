@@ -8,6 +8,7 @@ texts_stiege.py; IT services in texts_services.py; Terms and Privacy in legal_te
 import html, json, os
 from texts_i18n import T_EXTRA
 from texts_stiege import STIEGE
+from texts_home import MACROLIA, HINT, VIDEO
 from legal_texts import LEGAL
 from texts_services import SERVICES
 import re
@@ -19,6 +20,12 @@ ORDER = list(LANG_NAME)
 # How far each app is: "soon", "pre" (pre-registration open) or "live". One word per app changes its label and button
 # in all 14 languages. Publish a change only after Google Play really shows the app that way.
 STAGE = {"stiege": "soon", "macrolia": "soon"}
+# Languages whose Macrolia screen (img/macrolia/<lang>.webp, 540 px wide, approved by Macrolia) is here. The cards show
+# pictures only where both apps have one, so that they stay alike.
+MACROLIA_SHOT = {"bg"}
+# Macrolia's video, only for a language whose file is approved AND already on macrolia.app, e.g.
+# {"bg": "https://macrolia.app/video/….mp4"} (with a .jpg of the same name). Empty: no button anywhere.
+MACROLIA_VIDEO = {}
 STIEGE_PLAY = "https://play.google.com/store/apps/details?id=app.stiege"
 CITY = {"de": "Wien", "en": "Vienna", "bg": "Виена", "es": "Viena", "fr": "Vienne", "it": "Vienna", "pl": "Wiedeń", "nl": "Wenen", "ro": "Viena", "el": "Βιέννη", "ru": "Вена", "uk": "Відень", "tr": "Viyana", "sr": "Beč"}
 PREFIX = {l: ("" if l == "de" else l + "/") for l in LANGS}
@@ -31,8 +38,6 @@ T = {
   "home_h1": "Apps, die im Alltag wirklich helfen.",
   "home_lead": "Uplift in Life ist ein kleines App-Studio in Wien. Jede App macht eine Sache gründlich: einfach zu bedienen, ohne Werbung, in vielen Sprachen.",
   "apps_h2": "Unsere Apps",
-  "macrolia_tag": "Kalorien & Makros",
-  "macrolia_txt": "Genaue Kalorien und Makros vom Etikett, mit Ihren Rezepten, Portionen und Zielen.",
   "soon": "Bald bei Google Play",
   "more": "Mehr erfahren",
   "values_h2": "Wofür wir stehen",
@@ -52,8 +57,6 @@ T = {
   "home_h1": "Apps that actually help in everyday life.",
   "home_lead": "Uplift in Life is a small app studio in Vienna. Each app does one thing well: easy to use, no ads, many languages.",
   "apps_h2": "Our apps",
-  "macrolia_tag": "Calories & macros",
-  "macrolia_txt": "Accurate calories and macros from the label, with your recipes, portions and goals.",
   "soon": "Coming soon to Google Play",
   "more": "Learn more",
   "values_h2": "What we stand for",
@@ -73,8 +76,6 @@ T = {
   "home_h1": "Приложения, които наистина помагат всеки ден.",
   "home_lead": "Uplift in Life е малко студио за приложения във Виена. Всяко приложение прави едно нещо добре: лесно за ползване, без реклами, на много езици.",
   "apps_h2": "Нашите приложения",
-  "macrolia_tag": "Калории и макроси",
-  "macrolia_txt": "Точни калории и макроси от етикета, с Вашите рецепти, порции и цели.",
   "soon": "Скоро в Google Play",
   "more": "Научете повече",
   "values_h2": "В какво вярваме",
@@ -142,6 +143,7 @@ NOT_FOUND = {
  "sr": ("Ova stranica ne postoji", "Možda je adresa promenjena. Sve ostalo ćete naći na početnoj strani.", "Na početnu stranu"),
 }
 LEGAL_LANGS = [l for l in LANGS if l in LEGAL]
+for _l, (_a, _b) in MACROLIA.items(): T[_l].update(macrolia_tag=_a, macrolia_txt=_b)
 for _l, _o in STIEGE.items(): T[_l].update(_o)
 for _l, _o in SERVICES.items(): T[_l].update(_o)
 
@@ -216,10 +218,33 @@ footer a{color:var(--mut)}
 .prices li{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 10px;text-align:center;font-size:15px;color:var(--mut)}
 .prices b{display:block;font-size:clamp(20px,5vw,26px);color:var(--ink);white-space:nowrap}
 @media (max-width:380px){h1{font-size:30px}.prices{gap:6px}.prices li{padding:12px 4px;font-size:13px}.prices b{font-size:18px}}
+.hint{display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center;background:var(--tint);border-radius:14px;padding:10px 8px 10px 16px;font-size:15px}
+.hint[hidden]{display:none}
+.hint a{font-weight:700}
+.hint button{margin-left:auto;width:40px;height:40px;border:0;border-radius:50%;background:none;color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
+.card a.shot{display:block;border-radius:14px;overflow:hidden;aspect-ratio:9/7}
+.card a.shot img{width:100%;height:auto;border-radius:0}
+.btns{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px}
+.btns .btn{margin-top:0}
+.btn.sec{background:transparent;color:var(--brand);border:2px solid var(--brand);padding:8px 14px}
+.vdlg{padding:0;border:0;border-radius:18px;background:#000;width:min(92vw,calc(86vh*9/16));max-height:94vh;overflow:visible}
+.vdlg::backdrop{background:rgba(10,20,30,.78)}
+.vdlg video{display:block;width:100%;aspect-ratio:9/16;max-height:94vh;border-radius:18px;background:#000}
+.vdlg .x{position:absolute;top:-14px;right:-14px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:#111;font-size:26px;line-height:40px;cursor:pointer;z-index:1}
+.adult{margin:14px 0 0;font-weight:700}
 .small{font-size:15px;color:var(--mut)}
 .shero .btn{margin-top:20px}
 .stiege .note+.note{border-top:0;padding-top:0}
 """
+
+# The hint only offers the phone's language, it never switches by itself; × hides it until the next page. Nothing is stored.
+PAGE_JS = """<script>
+(function(){var y=new Date().getFullYear();if(y>2026)document.getElementById("yr").textContent=y;
+var H=%s,h=document.getElementById("hint"),l=(navigator.languages||[navigator.language]).map(function(x){return x.slice(0,2).toLowerCase()}).find(function(x){return H[x]});
+var a=l&&l!==document.documentElement.lang&&document.querySelector('details.lang a[lang="'+l+'"]');if(!a)return;
+h.lang=l;h.children[0].textContent=H[l][0];h.children[1].textContent=H[l][1];h.children[1].href=a.href;h.children[2].onclick=function(){h.hidden=true};h.hidden=false})();
+</script>
+""" % json.dumps(HINT, ensure_ascii=False, separators=(",", ":"))
 
 def esc(s): return html.escape(s, quote=True)
 
@@ -261,10 +286,11 @@ def page(lang, path, title, desc, body, langs_only=None, extra=""):
 <body{' class="stiege"' if is_stiege else ""}>
 <div class="w">
 <header><a class="brand" href="{up}{PREFIX[lang]}">{logo}</a><details class="lang"><summary>🌐 {LANG_NAME[lang]} ▾</summary><div>{langs}</div></details></header>
+<div class="hint" id="hint" hidden><span></span><a></a><button type="button" aria-label="×">×</button></div>
 {body}
-<footer><div class="flogo"><picture><source srcset="{up}img/uil-symbol-dark.svg" media="(prefers-color-scheme:dark)"><img src="{up}img/uil-symbol.svg" alt="" width="29" height="28"></picture><span>© 2026 Uplift in Life · {CITY[lang]}</span></div><div><a href="{up}{PREFIX[lang]}">{t['home']}</a> · <a href="{up}{PREFIX[lang]}stiege/">Stiege</a> · <a href="{macrolia_url(lang)}">Macrolia</a> · <a href="{up}{PREFIX[lang]}#services">{t['svc_nav']}</a> · <a href="{up}{PREFIX[lang]}impressum/">{t['imprint']}</a></div></footer>
+<footer><div class="flogo"><picture><source srcset="{up}img/uil-symbol-dark.svg" media="(prefers-color-scheme:dark)"><img src="{up}img/uil-symbol.svg" alt="" width="29" height="28"></picture><span>© <span id="yr">2026</span> Uplift in Life · {CITY[lang]}</span></div><div><a href="{up}{PREFIX[lang]}">{t['home']}</a> · <a href="{up}{PREFIX[lang]}stiege/">Stiege</a> · <a href="{macrolia_url(lang)}">Macrolia</a> · <a href="{up}{PREFIX[lang]}#services">{t['svc_nav']}</a> · <a href="{up}{PREFIX[lang]}impressum/">{t['imprint']}</a></div></footer>
 </div>
-{extra}</body>
+{extra}{PAGE_JS}</body>
 </html>
 """
 
@@ -280,20 +306,42 @@ ICONS = [  # website, booking, social media, custom software
  _SV + '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg>',
 ]
 
+def macrolia_video(lang):
+    """The button and the pop-up player; the file loads only after the tap, without JavaScript the button opens the file."""
+    v = MACROLIA_VIDEO.get(lang)
+    if not v: return "", ""
+    watch, close = VIDEO[lang]
+    btn = f'<a class="btn sec" href="{esc(v)}" id="mplay">▶ {esc(watch)}</a>'
+    return btn, f"""<dialog id="mvid" class="vdlg" aria-label="Macrolia"><button type="button" class="x" aria-label="{esc(close)}">×</button><video controls playsinline preload="none" data-src="{esc(v)}"></video></dialog>
+<script>
+(function(){{var d=document.getElementById("mvid"),v=d.querySelector("video");
+document.getElementById("mplay").addEventListener("click",function(e){{e.preventDefault();if(!v.src){{v.poster=v.dataset.src.replace(/mp4$/,"jpg");v.src=v.dataset.src}}d.showModal();v.play().catch(function(){{}})}});
+d.addEventListener("click",function(e){{if(e.target===d||e.target.className==="x")d.close()}});
+d.addEventListener("close",function(){{v.pause()}});}})();
+</script>
+"""
+
+def card(lang, app, href, icon, tag, txt, more="", shot="", size=(540, 760)):
+    pic = f'<a class="shot" href="{href}" tabindex="-1" aria-hidden="true"><img src="{shot}" alt="" width="{size[0]}" height="{size[1]}"></a>' if shot else ""
+    return f"""<div class="card">{pic}<div class="top"><img src="{icon}" alt="" width="64" height="64"><div><h3>{app}</h3><p class="tag">{tag}</p></div></div><span class="pill">{esc(stage_label(app.lower(), lang))}</span><p>{esc(txt)}</p><div class="btns"><a class="btn" href="{href}">{esc(T[lang]['more'])}</a>{more}</div></div>"""
+
 def home(lang):
     t = T[lang]; up = "../" * PREFIX[lang].count("/")
     vals = "".join(f"<div><h3>{esc(a)}</h3><p>{esc(b)}</p></div>" for a, b in t["values"])
     svcs = "".join(f"<div>{ICONS[i]}<span><h3>{esc(a)}</h3><p>{esc(b)}</p></span></div>" for i, (a, b) in enumerate(t["svc"]))
+    vbtn, vdlg = macrolia_video(lang)
+    pics = lang in MACROLIA_SHOT
+    cards = card(lang, "Stiege", "stiege/", f"{up}img/stiege-256.webp", tx(t["stiege_tag"]), t["stiege_txt"], shot=f"{up}img/stiege/{lang}/card.webp" if pics else "", size=(900, 700)) + "\n" + \
+        card(lang, "Macrolia", macrolia_url(lang), f"{up}img/macrolia-192.png", esc(t["macrolia_tag"]), t["macrolia_txt"], vbtn, f"{up}img/macrolia/{lang}.webp" if pics else "")
     body = f"""<section class="hero"><div class="eyebrow">{esc(t['home_eyebrow'])}</div><h1>{esc(t['home_h1'])}</h1><p class="lead">{esc(t['home_lead'])}</p></section>
 <section><h2>{esc(t['apps_h2'])}</h2><div class="apps">
-<div class="card"><div class="top"><img src="{up}img/stiege-256.webp" alt="" width="64" height="64"><div><h3>Stiege</h3><p class="tag">{tx(t['stiege_tag'])}</p></div></div><span class="pill">{esc(stage_label('stiege', lang))}</span><p>{esc(t['stiege_txt'])}</p><a class="btn" href="stiege/">{esc(t['more'])}</a></div>
-<div class="card"><div class="top"><img src="{up}img/macrolia-192.png" alt="" width="64" height="64"><div><h3>Macrolia</h3><p class="tag">{esc(t['macrolia_tag'])}</p></div></div><span class="pill">{esc(stage_label('macrolia', lang))}</span><p>{esc(t['macrolia_txt'])}</p><a class="btn" href="{macrolia_url(lang)}">{esc(t['more'])}</a></div>
+{cards}
 </div></section>
 <section><h2>{esc(t['values_h2'])}</h2><div class="grid3">{vals}</div></section>
 <section id="services"><div class="eyebrow">{esc(t['svc_eyebrow'])}</div><h2 style="margin-top:8px">{esc(t['svc_h2'])}</h2><p class="lead">{esc(t['svc_lead'])}</p>
 <div class="svc">{svcs}</div>
 <div class="cta"><p>{esc(t['svc_cta'])}</p><a class="btn" href="mailto:support@upliftinlife.com">{esc(t['svc_btn'])}</a></div></section>"""
-    return page(lang, "", t["home_title"], t["home_desc"], body)
+    return page(lang, "", t["home_title"], t["home_desc"], body, extra=vdlg)
 
 # A partner's QR code or the flyer may open this page with ?code=IVAN24 and/or ?utm_source=flyer. Both go on to the Google
 # Play link and to the other languages of the page. The app reads only "code" (InstallReferral.kt); it is the partner's
@@ -319,7 +367,7 @@ def stiege(lang):
     prices = "".join(f"<li><b>{esc(a)}</b>{esc(b)}</li>" for a, b in t["s_prices"])
     eyebrow = f"""<div class="eyebrow">{esc(t['soon'])}</div>""" if STAGE["stiege"] == "soon" else ""
     btn = play_button(lang)
-    body = f"""<section class="hero shero"><img src="{up}img/stiege-256.webp" alt="Stiege" width="160" height="160"><div>{eyebrow}<h1>{tx(t['s_h1'])}</h1><p class="lead">{tx(t['s_lead'])}</p>{btn}</div></section>
+    body = f"""<section class="hero shero"><img src="{up}img/stiege-256.webp" alt="Stiege" width="160" height="160"><div>{eyebrow}<h1>{tx(t['s_h1'])}</h1><p class="lead">{tx(t['s_lead'])}</p><p class="adult">{esc(t['s_adult'])}</p>{btn}</div></section>
 <section><h2>{esc(t['s_shots_h2'])}</h2><ul class="shots">{shots}</ul></section>
 <section><h2>{esc(t['s_feat_h2'])}</h2><div class="grid3">{feats}</div></section>
 <section><h2>{esc(t['s_free_h2'])}</h2><p>{esc(t['s_free_txt'])}</p><p>{esc(t['s_sub_txt'])}</p><ul class="prices">{prices}</ul><p class="small">{esc(t['s_price_note'])}</p>{btn}</section>
@@ -347,7 +395,7 @@ def not_found():
 </script>
 """
     s = page("de", "", a, a, body, extra=script)
-    s = re.sub(r'<details class="lang">.*?</details>|<div><a href="[^"]*">Startseite.*?</div>', "", s, flags=re.S)  # these are only in German
+    s = re.sub(r'<details class="lang">.*?</details>|<div><a href="[^"]*">Startseite.*?</div>', "", s, flags=re.S).replace(PAGE_JS, "")  # these are only in German
     s = re.sub(r'<link rel="(?:canonical|alternate)"[^>]*>\n?', "", s).replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex">', 1)
     return re.sub(r'(href|src|srcset)="(?![/#]|https?:|mailto:)', r'\1="/', s)  # shown at any depth, so from the root
 
