@@ -345,7 +345,7 @@ def home(lang):
     cards = card(lang, "Stiege", "stiege/", f"{up}img/stiege-256.webp", tx(t["stiege_tag"]), t["stiege_txt"], shot=f"{up}img/stiege/{lang}/card.webp", size=(900, 700)) + "\n" + \
         card(lang, "Macrolia", macrolia_url(lang), f"{up}img/macrolia-192.png", esc(t["macrolia_tag"]), t["macrolia_txt"], vbtn, f"{up}img/macrolia/{lang}.webp")
     body = f"""<section class="hero duo"><div><div class="eyebrow">{esc(t['home_eyebrow'])}</div><h1>{esc(t['home_h1'])}</h1><p class="lead">{esc(t['home_lead'])}</p></div>
-<div class="phones"><a href="stiege/"><img src="{up}img/stiege/{lang}/phone.webp" alt="Stiege" width="520" height="1100"></a><a href="{macrolia_url(lang)}"><img src="{up}img/macrolia/{lang}-phone.webp" alt="Macrolia" width="520" height="980"></a></div></section>
+<div class="phones"><a href="stiege/"><img src="{up}img/stiege/{lang}/phone.webp" alt="Stiege" width="520" height="1100"></a><a href="{macrolia_url(lang)}"><img src="{up}img/macrolia/{lang}-phone.webp" alt="Macrolia" width="520" height="1106"></a></div></section>
 <section><h2>{esc(t['apps_h2'])}</h2><div class="apps">
 {cards}
 </div></section>
