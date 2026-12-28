@@ -8,7 +8,7 @@ texts_stiege.py; IT services in texts_services.py; Terms and Privacy in legal_te
 import html, json, os
 from texts_i18n import T_EXTRA
 from texts_stiege import STIEGE
-from texts_home import MACROLIA, HINT, VIDEO
+from texts_home import MACROLIA, HINT, VIDEO, STORYBOOK
 from legal_texts import LEGAL
 from texts_services import SERVICES
 import re
@@ -19,7 +19,7 @@ LANG_NAME = {"bg": "Български", "en": "English", "de": "Deutsch", "es":
 ORDER = list(LANG_NAME)
 # How far each app is: "soon", "pre" (pre-registration open) or "live". One word per app changes its label and button
 # in all 14 languages. Publish a change only after Google Play really shows the app that way.
-STAGE = {"stiege": "soon", "macrolia": "soon"}
+STAGE = {"stiege": "soon", "macrolia": "soon", "storybook": "soon"}
 # Macrolia's video, only for a language whose file is approved AND already on macrolia.app, e.g.
 # {"bg": "https://macrolia.app/video/….mp4"} (with a .jpg of the same name). Empty: no button anywhere.
 MACROLIA_VIDEO = {}
@@ -141,6 +141,7 @@ NOT_FOUND = {
 }
 LEGAL_LANGS = [l for l in LANGS if l in LEGAL]
 for _l, (_a, _b) in MACROLIA.items(): T[_l].update(macrolia_tag=_a, macrolia_txt=_b)
+for _l, (_a, _b, _c) in STORYBOOK.items(): T[_l].update(storybook_tag=_a, storybook_txt=_b, home_desc=T[_l]["home_desc"].rstrip(".") + ", " + _c + ".")
 for _l, _o in STIEGE.items(): T[_l].update(_o)
 for _l, _o in SERVICES.items(): T[_l].update(_o)
 
@@ -178,9 +179,12 @@ section{padding-block:34px}
 .duo{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center}
 .duo>div{min-width:0}
 .duo h1{font-size:clamp(32px,4.6vw,50px)}
-/* The two phones run out of the picture at the bottom, so that they stay large and the page short. */
-.phones{display:flex;justify-content:center;gap:5%;box-sizing:border-box;width:100%;aspect-ratio:1.32;padding:6% 6% 0;overflow:hidden;border-radius:28px;background:linear-gradient(115deg,#f8e7c8 0%,#fbf3e2 42%,#dcefe2 60%,#bfe0cb 100%)}
-.phones a{flex:0 0 42%}
+.phones{display:flex;justify-content:center;gap:5%;box-sizing:border-box;width:100%;aspect-ratio:1.32;padding:6% 6% 0;overflow:hidden;border-radius:28px}
+.phones>*{flex:0 0 42%}
+.duo.wide{grid-template-columns:1fr 1.25fr}
+.phones.many img{aspect-ratio:520/1106}
+.phones.many{--g:14px;gap:var(--g);align-items:flex-start;aspect-ratio:auto;padding:26px 24px}
+.phones.many>*{flex:0 1 calc((100% - var(--g)*(var(--n) - 1))/var(--n));max-width:190px}
 .phones img{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 18px rgba(30,45,50,.22))}
 .apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px}
@@ -232,8 +236,8 @@ footer a{color:var(--mut)}
 .hint[hidden]{display:none}
 .hint a{font-weight:700}
 .hint button{margin-left:auto;width:40px;height:40px;border:0;border-radius:50%;background:none;color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
-.card a.shot{display:block;border-radius:14px;overflow:hidden;aspect-ratio:9/7}
-.card a.shot img{width:100%;height:auto;border-radius:0}
+.card .shot{display:block;border-radius:14px;overflow:hidden;aspect-ratio:9/7}
+.card .shot img{width:100%;height:auto;border-radius:0}
 .btns{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px}
 .btns .btn{margin-top:0}
 .btn.sec{background:transparent;color:var(--brand);border:2px solid var(--brand);padding:8px 14px}
@@ -241,7 +245,7 @@ footer a{color:var(--mut)}
 .vdlg::backdrop{background:rgba(10,20,30,.78)}
 .vdlg video{display:block;width:100%;aspect-ratio:9/16;max-height:94vh;border-radius:18px;background:#000}
 .vdlg .x{position:absolute;top:-14px;right:-14px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:#111;font-size:26px;line-height:40px;cursor:pointer;z-index:1}
-@media (max-width:760px){section{padding-block:22px}.hero{padding-top:16px}.duo{grid-template-columns:1fr;gap:20px}.phones{max-width:460px;border-radius:22px}h2{margin-bottom:14px}.grid3{gap:10px}.grid3 div{padding:14px 16px}}
+@media (max-width:760px){section{padding-block:22px}.hero{padding-top:16px}.duo,.duo.wide{grid-template-columns:1fr;gap:20px}.phones.many{--g:8px;max-width:none;padding:18px 14px}.phones{max-width:460px;border-radius:22px}h2{margin-bottom:14px}.grid3{gap:10px}.grid3 div{padding:14px 16px}}
 .adult{margin:14px 0 0;font-weight:700}
 .small{font-size:15px;color:var(--mut)}
 .shero .btn{margin-top:20px}
@@ -299,7 +303,7 @@ def page(lang, path, title, desc, body, langs_only=None, extra=""):
 <header><a class="brand" href="{up}{PREFIX[lang]}">{logo}</a><details class="lang"><summary>🌐 {LANG_NAME[lang]} ▾</summary><div>{langs}</div></details></header>
 <div class="hint" id="hint" hidden><span></span><a></a><button type="button" aria-label="×">×</button></div>
 {body}
-<footer><div class="flogo"><picture><source srcset="{up}img/uil-symbol-dark.svg" media="(prefers-color-scheme:dark)"><img src="{up}img/uil-symbol.svg" alt="" width="29" height="28"></picture><span>© <span id="yr">2026</span> Uplift in Life · {CITY[lang]}</span></div><div><a href="{up}{PREFIX[lang]}">{t['home']}</a> · <a href="{up}{PREFIX[lang]}stiege/">Stiege</a> · <a href="{macrolia_url(lang)}">Macrolia</a> · <a href="{up}{PREFIX[lang]}#services">{t['svc_nav']}</a> · <a href="{up}{PREFIX[lang]}impressum/">{t['imprint']}</a></div></footer>
+<footer><div class="flogo"><picture><source srcset="{up}img/uil-symbol-dark.svg" media="(prefers-color-scheme:dark)"><img src="{up}img/uil-symbol.svg" alt="" width="29" height="28"></picture><span>© <span id="yr">2026</span> Uplift in Life · {CITY[lang]}</span></div><div><a href="{up}{PREFIX[lang]}">{t['home']}</a> · {"".join(f'<a href="{app_url(a, lang, up)}">{esc(a["name"])}</a> · ' for a in apps(lang) if a["url"])}<a href="{up}{PREFIX[lang]}#services">{t['svc_nav']}</a> · <a href="{up}{PREFIX[lang]}impressum/">{t['imprint']}</a></div></footer>
 </div>
 {extra}{PAGE_JS}</body>
 </html>
@@ -332,19 +336,57 @@ d.addEventListener("close",function(){{v.pause()}});}})();
 </script>
 """
 
-def card(lang, app, href, icon, tag, txt, more="", shot="", size=(540, 760)):
-    pic = f'<a class="shot" href="{href}" tabindex="-1" aria-hidden="true"><img src="{shot}" alt="" width="{size[0]}" height="{size[1]}"></a>' if shot else ""
-    return f"""<div class="card">{pic}<div class="top"><img src="{icon}" alt="" width="64" height="64"><div><h3>{app}</h3><p class="tag">{tag}</p></div></div><span class="pill">{esc(stage_label(app.lower(), lang))}</span><p>{esc(txt)}</p><div class="btns"><a class="btn" href="{href}">{esc(T[lang]['more'])}</a>{more}</div></div>"""
+# The apps on the home page, in this order: the phone at the top, the card and the link at the bottom of every page all
+# come from here. A new app needs one entry here, its stage in STAGE and its pictures:
+# <lang>-phone (520 px wide, frame included, transparent corners), a card picture (shown 9:7 from its top edge), an icon.
+#   key: name in STAGE; bg: its colour behind the phones; url: address, {up} = top folder, {p} = language folder, None =
+#   no page yet (no button and no link); phone: None = no real screen in this language yet (never show another language's);
+#   tag, txt: the two sentences of the card in this language
+# Languages in which we have the real start screen of Enchanted Storybook; the others show its icon in the card.
+STORYBOOK_SCREENS = {"bg"}
+
+def apps(lang):
+    t = T[lang]
+    return [
+        {"key": "stiege", "name": "Stiege", "bg": "#f8e7c8", "url": "{up}{p}stiege/", "icon": "stiege-256.webp",
+         "phone": (f"stiege/{lang}/phone.webp", 520, 1100), "shot": (f"stiege/{lang}/card.webp", 900, 700),
+         "tag": t["stiege_tag"], "txt": t["stiege_txt"]},
+        {"key": "macrolia", "name": "Macrolia", "bg": "#bfe0cb", "url": macrolia_url(lang), "icon": "macrolia-192.png",
+         "phone": (f"macrolia/{lang}-phone.webp", 520, 1106), "shot": (f"macrolia/{lang}.webp", 540, 760),
+         "tag": t["macrolia_tag"], "txt": t["macrolia_txt"]},
+        {"key": "storybook", "name": "Enchanted Storybook", "bg": "#b9d3e4", "url": None, "icon": "storybook-256.webp",
+         "phone": (f"storybook/{lang}-phone.webp", 520, 1106) if lang in STORYBOOK_SCREENS else None,
+         "shot": (f"storybook/{lang if lang in STORYBOOK_SCREENS else 'card'}.webp", 900, 700),
+         "tag": t["storybook_tag"], "txt": t["storybook_txt"]},
+    ]
+
+def app_url(a, lang, up): return a["url"] and a["url"].replace("{up}", up).replace("{p}", PREFIX[lang])
+
+def phones(lang, up):
+    """Two phones run out of the picture at the bottom; from three on they are smaller and shown whole. Always one height."""
+    A = [a for a in apps(lang) if a["phone"]]; n = len(A)
+    def one(a):
+        src, w, h = a["phone"]; url = app_url(a, lang, up); img = f'<img src="{up}img/{src}" alt="{esc(a["name"])}" width="{w}" height="{h}">'
+        return f'<a href="{url}">{img}</a>' if url else f"<span>{img}</span>"
+    items = "".join(map(one, A))
+    stops = ",".join(a["bg"] for a in A)
+    return f'<div class="phones{" many" if n > 2 else ""}" style="--n:{n};background-image:linear-gradient(115deg,{stops})">{items}</div>'
+
+def card(lang, a, up, more=""):
+    url = app_url(a, lang, up); src, w, h = a["shot"]
+    img = f'<img src="{up}img/{src}" alt="" width="{w}" height="{h}">'
+    pic = f'<a class="shot" href="{url}" tabindex="-1" aria-hidden="true">{img}</a>' if url else f'<span class="shot">{img}</span>'
+    btns = (f'<a class="btn" href="{url}">{esc(T[lang]["more"])}</a>' if url else "") + more
+    return f"""<div class="card">{pic}<div class="top"><img src="{up}img/{a['icon']}" alt="" width="64" height="64"><div><h3>{esc(a['name'])}</h3><p class="tag">{tx(a['tag'])}</p></div></div><span class="pill">{esc(stage_label(a['key'], lang))}</span><p>{esc(a['txt'])}</p>{f'<div class="btns">{btns}</div>' if btns else ""}</div>"""
 
 def home(lang):
     t = T[lang]; up = "../" * PREFIX[lang].count("/")
     vals = "".join(f"<div><h3>{esc(a)}</h3><p>{esc(b)}</p></div>" for a, b in t["values"])
     svcs = "".join(f"<details><summary>{ICONS[i]}<h3>{esc(a)}</h3></summary><p>{esc(b)}</p></details>" for i, (a, b) in enumerate(t["svc"]))
     vbtn, vdlg = macrolia_video(lang)
-    cards = card(lang, "Stiege", "stiege/", f"{up}img/stiege-256.webp", tx(t["stiege_tag"]), t["stiege_txt"], shot=f"{up}img/stiege/{lang}/card.webp", size=(900, 700)) + "\n" + \
-        card(lang, "Macrolia", macrolia_url(lang), f"{up}img/macrolia-192.png", esc(t["macrolia_tag"]), t["macrolia_txt"], vbtn, f"{up}img/macrolia/{lang}.webp")
-    body = f"""<section class="hero duo"><div><div class="eyebrow">{esc(t['home_eyebrow'])}</div><h1>{esc(t['home_h1'])}</h1><p class="lead">{esc(t['home_lead'])}</p></div>
-<div class="phones"><a href="stiege/"><img src="{up}img/stiege/{lang}/phone.webp" alt="Stiege" width="520" height="1100"></a><a href="{macrolia_url(lang)}"><img src="{up}img/macrolia/{lang}-phone.webp" alt="Macrolia" width="520" height="1106"></a></div></section>
+    cards = "\n".join(card(lang, a, up, vbtn if a["key"] == "macrolia" else "") for a in apps(lang))
+    body = f"""<section class="hero duo{' wide' if sum(bool(a['phone']) for a in apps(lang)) > 2 else ''}"><div><div class="eyebrow">{esc(t['home_eyebrow'])}</div><h1>{esc(t['home_h1'])}</h1><p class="lead">{esc(t['home_lead'])}</p></div>
+{phones(lang, up)}</section>
 <section><h2>{esc(t['apps_h2'])}</h2><div class="apps">
 {cards}
 </div></section>

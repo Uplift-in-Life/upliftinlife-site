@@ -12,3 +12,8 @@ Company website for Uplift in Life (Macrolia, Stiege), served by GitHub Pages fr
 - `docs/img/stiege/<lang>/1..7.webp`: Google Play screenshots without their printed caption; the caption is text (`s_shots` in `texts_stiege.py`). `card.webp` is for the card, `phone.webp` for the top of the home page.
 - `docs/img/macrolia/<lang>.webp` (card) and `<lang>-phone.webp` (top of the home page): from the Macrolia project.
 - No counts that can change with the content (tasks, topics, words, mock exams) in the texts. The limit of 30 AI evaluations a month and the prices must be stated and must match the app.
+- `docs/img/storybook/`: Enchanted Storybook. `bg-phone.webp` and `bg.webp` show its real start screen, which we have only in Bulgarian. In the other languages the card shows the icon (`card.webp`) and the top shows two phones. When a real screen arrives, add `<lang>-phone.webp` and `<lang>.webp` and put the language in `STORYBOOK_SCREENS`.
+
+## A new app on the home page
+
+One entry in `apps()` in `build.py` (the comment above it explains the fields), its stage in `STAGE`, its texts in `texts_home.py`, its pictures in `docs/img/`. The phones at the top, the cards and the footer links follow by themselves.

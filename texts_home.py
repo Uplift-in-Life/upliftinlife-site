@@ -45,3 +45,23 @@ VIDEO = {
  "el": ("Δείτε το βίντεο", "Κλείσιμο"), "ru": ("Посмотрите видео", "Закрыть"), "uk": ("Перегляньте відео", "Закрити"),
  "tr": ("Videoyu izleyin", "Kapat"), "sr": ("Pogledajte video", "Zatvorite"),
 }
+
+# Enchanted Storybook: (card line 1, card line 2, end of the home page description for search engines).
+# The Bulgarian line 1 is the subtitle on the app's own start screen. The app is still in the making, so line 2 speaks of
+# the future; no counts of stories. The other 13 languages are our translation, not yet checked by that project.
+STORYBOOK = {
+ "bg": ("Вълшебни приказки за лека нощ.", "Приказките ще са на много езици, с възможност за два езика наведнъж. Без реклами.", "Enchanted Storybook за приказки за лека нощ"),
+ "de": ("Zauberhafte Gutenachtgeschichten.", "Die Geschichten wird es in vielen Sprachen geben, auf Wunsch in zwei Sprachen zugleich. Ohne Werbung.", "Enchanted Storybook für Gutenachtgeschichten"),
+ "en": ("Magical bedtime stories.", "The stories will come in many languages, with the option of two languages at once. No ads.", "Enchanted Storybook for bedtime stories"),
+ "es": ("Cuentos mágicos para dormir.", "Los cuentos estarán en muchos idiomas, con la opción de dos idiomas a la vez. Sin anuncios.", "Enchanted Storybook para cuentos antes de dormir"),
+ "fr": ("Des histoires magiques pour s’endormir.", "Les histoires seront proposées en plusieurs langues, avec la possibilité d’en choisir deux à la fois. Sans publicité.", "Enchanted Storybook pour les histoires du soir"),
+ "it": ("Fiabe magiche della buonanotte.", "Le fiabe saranno in molte lingue, con la possibilità di averne due insieme. Senza pubblicità.", "Enchanted Storybook per le fiabe della buonanotte"),
+ "pl": ("Magiczne bajki na dobranoc.", "Bajki będą dostępne w wielu językach, z możliwością wyboru dwóch języków naraz. Bez reklam.", "Enchanted Storybook z bajkami na dobranoc"),
+ "nl": ("Betoverende verhalen voor het slapengaan.", "De verhalen komen er in veel talen, desgewenst in twee talen tegelijk. Zonder reclame.", "Enchanted Storybook voor verhalen voor het slapengaan"),
+ "ro": ("Povești magice de noapte bună.", "Poveștile vor fi în multe limbi, cu posibilitatea de a alege două limbi deodată. Fără reclame.", "Enchanted Storybook pentru povești de noapte bună"),
+ "el": ("Μαγικά παραμύθια για καληνύχτα.", "Τα παραμύθια θα υπάρχουν σε πολλές γλώσσες, με δυνατότητα για δύο γλώσσες μαζί. Χωρίς διαφημίσεις.", "Enchanted Storybook για παραμύθια πριν τον ύπνο"),
+ "ru": ("Волшебные сказки на ночь.", "Сказки будут на многих языках, с возможностью выбрать два языка сразу. Без рекламы.", "Enchanted Storybook для сказок на ночь"),
+ "uk": ("Чарівні казки на ніч.", "Казки будуть багатьма мовами, з можливістю вибрати дві мови одночасно. Без реклами.", "Enchanted Storybook для казок на ніч"),
+ "tr": ("Büyülü uyku masalları.", "Masallar birçok dilde olacak; aynı anda iki dil seçilebilecek. Reklamsız.", "uyku masalları için Enchanted Storybook"),
+ "sr": ("Čarobne priče za laku noć.", "Priče će biti na mnogim jezicima, sa mogućnošću izbora dva jezika odjednom. Bez reklama.", "Enchanted Storybook za priče za laku noć"),
+}

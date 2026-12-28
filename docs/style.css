@@ -32,9 +32,12 @@ section{padding-block:34px}
 .duo{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center}
 .duo>div{min-width:0}
 .duo h1{font-size:clamp(32px,4.6vw,50px)}
-/* The two phones run out of the picture at the bottom, so that they stay large and the page short. */
-.phones{display:flex;justify-content:center;gap:5%;box-sizing:border-box;width:100%;aspect-ratio:1.32;padding:6% 6% 0;overflow:hidden;border-radius:28px;background:linear-gradient(115deg,#f8e7c8 0%,#fbf3e2 42%,#dcefe2 60%,#bfe0cb 100%)}
-.phones a{flex:0 0 42%}
+.phones{display:flex;justify-content:center;gap:5%;box-sizing:border-box;width:100%;aspect-ratio:1.32;padding:6% 6% 0;overflow:hidden;border-radius:28px}
+.phones>*{flex:0 0 42%}
+.duo.wide{grid-template-columns:1fr 1.25fr}
+.phones.many img{aspect-ratio:520/1106}
+.phones.many{--g:14px;gap:var(--g);align-items:flex-start;aspect-ratio:auto;padding:26px 24px}
+.phones.many>*{flex:0 1 calc((100% - var(--g)*(var(--n) - 1))/var(--n));max-width:190px}
 .phones img{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 18px rgba(30,45,50,.22))}
 .apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px}
@@ -86,8 +89,8 @@ footer a{color:var(--mut)}
 .hint[hidden]{display:none}
 .hint a{font-weight:700}
 .hint button{margin-left:auto;width:40px;height:40px;border:0;border-radius:50%;background:none;color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
-.card a.shot{display:block;border-radius:14px;overflow:hidden;aspect-ratio:9/7}
-.card a.shot img{width:100%;height:auto;border-radius:0}
+.card .shot{display:block;border-radius:14px;overflow:hidden;aspect-ratio:9/7}
+.card .shot img{width:100%;height:auto;border-radius:0}
 .btns{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px}
 .btns .btn{margin-top:0}
 .btn.sec{background:transparent;color:var(--brand);border:2px solid var(--brand);padding:8px 14px}
@@ -95,7 +98,7 @@ footer a{color:var(--mut)}
 .vdlg::backdrop{background:rgba(10,20,30,.78)}
 .vdlg video{display:block;width:100%;aspect-ratio:9/16;max-height:94vh;border-radius:18px;background:#000}
 .vdlg .x{position:absolute;top:-14px;right:-14px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:#111;font-size:26px;line-height:40px;cursor:pointer;z-index:1}
-@media (max-width:760px){section{padding-block:22px}.hero{padding-top:16px}.duo{grid-template-columns:1fr;gap:20px}.phones{max-width:460px;border-radius:22px}h2{margin-bottom:14px}.grid3{gap:10px}.grid3 div{padding:14px 16px}}
+@media (max-width:760px){section{padding-block:22px}.hero{padding-top:16px}.duo,.duo.wide{grid-template-columns:1fr;gap:20px}.phones.many{--g:8px;max-width:none;padding:18px 14px}.phones{max-width:460px;border-radius:22px}h2{margin-bottom:14px}.grid3{gap:10px}.grid3 div{padding:14px 16px}}
 .adult{margin:14px 0 0;font-weight:700}
 .small{font-size:15px;color:var(--mut)}
 .shero .btn{margin-top:20px}
