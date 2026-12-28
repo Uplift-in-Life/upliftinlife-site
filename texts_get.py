@@ -159,6 +159,7 @@ MACROLIA_GET = {
   ("Без абонамент", [
     "Разглеждате цялото приложение. В първите дни, докато минавате кратките уроци „Първи стъпки“, можете да въвеждате и запазвате данни."]),
   ("С абонамент · първите 7 дни безплатно за нови абонати", [
+    "Без забранени храни: ядете това, което обичате, в количество, което се вписва в деня Ви.",
     "Дневен калкулатор: калории, протеин, въглехидрати, мазнини и сол за деня с един поглед.",
     "Стойностите от етикета на Вашия продукт: преписвате ги или снимате етикета и AI ги попълва.",
     "Ресторант и кафе: ястие от списъка, калории от менюто или снимка на чинията, по която AI преценява калориите приблизително.",
@@ -173,6 +174,7 @@ MACROLIA_GET = {
   ("Ohne Abo", [
     "Sie können die ganze App ansehen. In den ersten Tagen, während Sie die kurzen Lektionen „Erste Schritte“ durchgehen, können Sie Daten eingeben und speichern."]),
   ("Mit Abo · die ersten 7 Tage gratis für neue Abonnentinnen und Abonnenten", [
+    "Keine verbotenen Lebensmittel: Essen Sie, was Ihnen schmeckt, in Mengen, die zu Ihrem Tag passen.",
     "Tagesrechner: Kalorien, Eiweiß, Kohlenhydrate, Fett und Salz des Tages auf einen Blick.",
     "Die Werte vom Etikett Ihres Produkts: Sie tippen sie ab oder fotografieren das Etikett, und die KI trägt sie ein.",
     "Restaurant und Café: ein Gericht aus der Liste, die Kalorien von der Speisekarte oder ein Foto vom Teller, anhand dessen die KI die Kalorien ungefähr schätzt.",
@@ -187,6 +189,7 @@ MACROLIA_GET = {
   ("Without a subscription", [
     "You can explore the whole app. In the first days, while you go through the short “First steps” lessons, you can enter and save your data."]),
   ("With a subscription · first 7 days free for new subscribers", [
+    "No forbidden foods: eat what you love, in amounts that fit your day.",
     "Daily calculator: the day's calories, protein, carbs, fat and salt at a glance.",
     "The values from your product's label: you type them in or take a photo of the label and AI fills them in.",
     "Restaurants and cafés: a dish from the list, calories from the menu, or a photo of your plate from which AI estimates the calories roughly.",
@@ -201,6 +204,7 @@ MACROLIA_GET = {
   ("Sin suscripción", [
     "Puede explorar toda la app. Los primeros días, mientras sigue las breves lecciones «Primeros pasos», puede introducir y guardar sus datos."]),
   ("Con suscripción · los primeros 7 días gratis para nuevos suscriptores", [
+    "Sin alimentos prohibidos: coma lo que le gusta, en la cantidad que encaje en su día.",
     "Calculadora diaria: las calorías, proteínas, hidratos, grasas y sal del día de un vistazo.",
     "Los valores de la etiqueta de su producto: los copia o hace una foto de la etiqueta y la IA los rellena.",
     "Restaurantes y cafeterías: un plato de la lista, las calorías de la carta o una foto del plato con la que la IA estima las calorías de forma aproximada.",
@@ -215,6 +219,7 @@ MACROLIA_GET = {
   ("Sans abonnement", [
     "Vous pouvez découvrir toute l’appli. Les premiers jours, pendant que vous suivez les courtes leçons « Premiers pas », vous pouvez saisir et enregistrer vos données."]),
   ("Avec abonnement · 7 premiers jours gratuits pour les nouveaux abonnés", [
+    "Aucun aliment interdit : mangez ce que vous aimez, en quantité adaptée à votre journée.",
     "Calculateur du jour : calories, protéines, glucides, lipides et sel de la journée en un coup d’œil.",
     "Les valeurs de l’étiquette de votre produit : vous les recopiez ou photographiez l’étiquette, et l’IA les saisit pour vous.",
     "Restaurant et café : un plat de la liste, les calories de la carte ou une photo de l’assiette, à partir de laquelle l’IA estime approximativement les calories.",
@@ -229,6 +234,7 @@ MACROLIA_GET = {
   ("Senza abbonamento", [
     "Può esplorare tutta l’app. Nei primi giorni, mentre segue le brevi lezioni «Primi passi», può inserire e salvare i Suoi dati."]),
   ("Con abbonamento · primi 7 giorni gratis per i nuovi abbonati", [
+    "Nessun cibo vietato: mangi ciò che Le piace, nella quantità adatta alla Sua giornata.",
     "Calcolatore giornaliero: calorie, proteine, carboidrati, grassi e sale della giornata a colpo d’occhio.",
     "I valori dell’etichetta del Suo prodotto: li trascrive o fotografa l’etichetta e l’IA li inserisce.",
     "Ristorante e bar: un piatto dall’elenco, le calorie dal menù o una foto del piatto da cui l’IA stima le calorie in modo approssimativo.",
@@ -243,6 +249,7 @@ MACROLIA_GET = {
   ("Bez subskrypcji", [
     "Można obejrzeć całą aplikację. W pierwszych dniach, podczas krótkich lekcji „Pierwsze kroki”, można też wpisywać i zapisywać dane."]),
   ("Z subskrypcją · pierwsze 7 dni za darmo dla nowych subskrybentów", [
+    "Bez zakazanych produktów: można jeść to, co się lubi, w ilości dopasowanej do danego dnia.",
     "Dzienny kalkulator: kalorie, białko, węglowodany, tłuszcze i sól z całego dnia na pierwszy rzut oka.",
     "Wartości z etykiety produktu: wystarczy je przepisać albo zrobić zdjęcie etykiety, a AI je uzupełni.",
     "Restauracja i kawiarnia: danie z listy, kalorie z menu albo zdjęcie talerza, na podstawie którego AI w przybliżeniu szacuje kalorie.",
@@ -257,6 +264,7 @@ MACROLIA_GET = {
   ("Zonder abonnement", [
     "U kunt de hele app bekijken. In de eerste dagen, terwijl u de korte lessen ‘Eerste stappen’ volgt, kunt u gegevens invoeren en opslaan."]),
   ("Met abonnement · eerste 7 dagen gratis voor nieuwe abonnees", [
+    "Geen verboden voedsel: eet wat u lekker vindt, in een hoeveelheid die in uw dag past.",
     "Dagcalculator: de calorieën, eiwitten, koolhydraten, vetten en het zout van de dag in één oogopslag.",
     "De waarden van het etiket van uw product: u neemt ze over of maakt een foto van het etiket en AI vult ze in.",
     "Restaurant en café: een gerecht uit de lijst, de calorieën van de menukaart of een foto van uw bord waaruit AI de calorieën bij benadering schat.",
@@ -271,6 +279,7 @@ MACROLIA_GET = {
   ("Fără abonament", [
     "Puteți explora întreaga aplicație. În primele zile, cât parcurgeți scurtele lecții „Primii pași”, puteți introduce și salva date."]),
   ("Cu abonament · primele 7 zile gratuite pentru abonații noi", [
+    "Fără alimente interzise: mâncați ce vă place, în cantitatea potrivită pentru ziua dumneavoastră.",
     "Calculator zilnic: caloriile, proteinele, carbohidrații, grăsimile și sarea zilei dintr-o privire.",
     "Valorile de pe eticheta produsului dumneavoastră: le copiați sau fotografiați eticheta, iar AI le completează.",
     "Restaurant și cafenea: un fel de mâncare din listă, caloriile din meniu sau o fotografie a farfuriei, pe baza căreia AI estimează aproximativ caloriile.",
@@ -285,6 +294,7 @@ MACROLIA_GET = {
   ("Χωρίς συνδρομή", [
     "Μπορείτε να εξερευνήσετε όλη την εφαρμογή. Τις πρώτες μέρες, όσο κάνετε τα σύντομα μαθήματα «Πρώτα βήματα», μπορείτε να καταχωρίζετε και να αποθηκεύετε δεδομένα."]),
   ("Με συνδρομή · οι πρώτες 7 ημέρες δωρεάν για νέους συνδρομητές", [
+    "Χωρίς απαγορευμένες τροφές: τρώτε ό,τι σας αρέσει, σε ποσότητα που ταιριάζει στη μέρα σας.",
     "Ημερήσιος υπολογιστής: θερμίδες, πρωτεΐνες, υδατάνθρακες, λιπαρά και αλάτι της ημέρας με μια ματιά.",
     "Οι τιμές από την ετικέτα του προϊόντος σας: τις αντιγράφετε ή φωτογραφίζετε την ετικέτα και το AI τις συμπληρώνει.",
     "Εστιατόριο και καφέ: φαγητό από τη λίστα, θερμίδες από το μενού ή φωτογραφία του πιάτου, από την οποία το AI εκτιμά κατά προσέγγιση τις θερμίδες.",
@@ -299,6 +309,7 @@ MACROLIA_GET = {
   ("Без подписки", [
     "Можно посмотреть всё приложение. В первые дни, пока Вы проходите короткие уроки «Первые шаги», можно вводить и сохранять данные."]),
   ("С подпиской · первые 7 дней бесплатно для новых подписчиков", [
+    "Без запретных продуктов: ешьте то, что любите, в количестве, которое вписывается в Ваш день.",
     "Дневной калькулятор: калории, белки, углеводы, жиры и соль за день – наглядно, на одном экране.",
     "Значения с этикетки Вашего продукта: Вы переписываете их или фотографируете этикетку, и ИИ заполняет поля.",
     "Ресторан и кафе: блюдо из списка, калории из меню или фото тарелки, по которому ИИ приблизительно оценивает калории.",
@@ -313,6 +324,7 @@ MACROLIA_GET = {
   ("Без підписки", [
     "Можна переглянути весь застосунок. У перші дні, поки Ви проходите короткі уроки «Перші кроки», можна вводити й зберігати дані."]),
   ("З підпискою · перші 7 днів безкоштовно для нових підписників", [
+    "Без заборонених продуктів: їжте те, що любите, у кількості, яка підходить для Вашого дня.",
     "Денний калькулятор: калорії, білки, вуглеводи, жири й сіль за день – наочно, на одному екрані.",
     "Значення з етикетки Вашого продукту: Ви переписуєте їх або фотографуєте етикетку, і ШІ заповнює поля.",
     "Ресторан і кафе: страва зі списку, калорії з меню або фото тарілки, за яким ШІ приблизно оцінює калорії.",
@@ -327,6 +339,7 @@ MACROLIA_GET = {
   ("Abonelik olmadan", [
     "Uygulamanın tamamını inceleyebilirsiniz. İlk günlerde, kısa “İlk adımlar” derslerini takip ederken veri girip kaydedebilirsiniz."]),
   ("Abonelikle · yeni abonelere ilk 7 gün ücretsiz", [
+    "Yasak yiyecek yok: Sevdiğiniz yemekleri gününüze uygun miktarda yiyin.",
     "Günlük hesaplayıcı: günün kalori, protein, karbonhidrat, yağ ve tuz değerleri bir bakışta.",
     "Ürününüzün etiketindeki değerler: bunları elle girersiniz ya da etiketin fotoğrafını çekersiniz, yapay zekâ alanları doldurur.",
     "Restoran ve kafe: listeden bir yemek, menüdeki kalori ya da tabağın fotoğrafı; yapay zekâ kaloriyi yaklaşık olarak tahmin eder.",
@@ -341,6 +354,7 @@ MACROLIA_GET = {
   ("Bez pretplate", [
     "Možete da pregledate celu aplikaciju. Prvih dana, dok prolazite kroz kratke lekcije „Prvi koraci“, možete da unosite i čuvate podatke."]),
   ("Uz pretplatu · prvih 7 dana besplatno za nove pretplatnike", [
+    "Bez zabranjene hrane: jedite ono što volite, u količini koja se uklapa u Vaš dan.",
     "Dnevni kalkulator: kalorije, proteini, ugljeni hidrati, masti i so za dan jednim pogledom.",
     "Vrednosti sa etikete Vašeg proizvoda: prepisujete ih ili fotografišete etiketu, a AI ih popunjava.",
     "Restoran i kafić: jelo sa liste, kalorije sa jelovnika ili fotografija tanjira na osnovu koje AI približno procenjuje kalorije.",
