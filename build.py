@@ -21,9 +21,15 @@ ORDER = list(LANG_NAME)
 # How far each app is: "soon", "pre" (pre-registration open) or "live". One word per app changes its label and button
 # in all 14 languages. Publish a change only after Google Play really shows the app that way.
 STAGE = {"stiege": "soon", "macrolia": "soon", "storybook": "soon"}
-# Macrolia's video, only for a language whose file is approved AND already on macrolia.app, e.g.
-# {"bg": "https://macrolia.app/video/….mp4"} (with a .jpg of the same name). Empty: no button anywhere.
-MACROLIA_VIDEO = {}
+# Macrolia's video, only for a language whose film is approved: (address, name of the pop-up for screen readers).
+# A .jpg of the same name beside the film is its still picture. No entry: no button in that language.
+MACROLIA_VIDEO = {
+ "bg": ("https://macrolia.app/video/broshura-bg-2612.mp4", "Macrolia – видео"),
+ "de": ("https://macrolia.app/video/broshura-de-2712.mp4", "Macrolia – Video"),
+ "en": ("https://macrolia.app/video/broshura-en-2712.mp4", "Macrolia – video"),
+}
+# Off: no button anywhere. Turn on only after a person has really opened all three addresses.
+MACROLIA_VIDEO_ON = False
 STIEGE_PLAY = "https://play.google.com/store/apps/details?id=app.stiege"
 CITY = {"de": "Wien", "en": "Vienna", "bg": "Виена", "es": "Viena", "fr": "Vienne", "it": "Vienna", "pl": "Wiedeń", "nl": "Wenen", "ro": "Viena", "el": "Βιέννη", "ru": "Вена", "uk": "Відень", "tr": "Viyana", "sr": "Beč"}
 PREFIX = {l: ("" if l == "de" else l + "/") for l in LANGS}
@@ -341,16 +347,17 @@ ICONS = [  # website, booking, social media, custom software
 
 def macrolia_video(lang):
     """The button and the pop-up player; the file loads only after the tap, without JavaScript the button opens the file."""
-    v = MACROLIA_VIDEO.get(lang)
-    if not v: return "", ""
+    if not MACROLIA_VIDEO_ON or lang not in MACROLIA_VIDEO: return "", ""
+    v, name = MACROLIA_VIDEO[lang]
     watch, close = VIDEO[lang]
     btn = f'<a class="btn sec" href="{esc(v)}" id="mplay">▶ {esc(watch)}</a>'
-    return btn, f"""<dialog id="mvid" class="vdlg" aria-label="Macrolia"><button type="button" class="x" aria-label="{esc(close)}">×</button><video controls playsinline preload="none" data-src="{esc(v)}"></video></dialog>
+    return btn, f"""<dialog id="mvid" class="vdlg" aria-label="{esc(name)}"><button type="button" class="x" aria-label="{esc(close)}">×</button><video controls playsinline preload="none" data-src="{esc(v)}"></video></dialog>
 <script>
 (function(){{var d=document.getElementById("mvid"),v=d.querySelector("video");
 document.getElementById("mplay").addEventListener("click",function(e){{e.preventDefault();if(!v.src){{v.poster=v.dataset.src.replace(/mp4$/,"jpg");v.src=v.dataset.src}}d.showModal();v.play().catch(function(){{}})}});
 d.addEventListener("click",function(e){{if(e.target===d||e.target.className==="x")d.close()}});
-d.addEventListener("close",function(){{v.pause()}});}})();
+d.addEventListener("close",function(){{v.pause()}});
+v.addEventListener("loadedmetadata",function(){{if(v.videoWidth>v.videoHeight){{d.style.width="min(92vw,960px)";v.style.aspectRatio=v.videoWidth+"/"+v.videoHeight}}}});}})();
 </script>
 """
 
