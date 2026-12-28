@@ -181,7 +181,6 @@ section{padding-block:34px}
 /* The two phones run out of the picture at the bottom, so that they stay large and the page short. */
 .phones{display:flex;justify-content:center;gap:5%;box-sizing:border-box;width:100%;aspect-ratio:1.32;padding:6% 6% 0;overflow:hidden;border-radius:28px;background:linear-gradient(115deg,#f8e7c8 0%,#fbf3e2 42%,#dcefe2 60%,#bfe0cb 100%)}
 .phones a{flex:0 0 42%}
-.phones a+a{margin-top:10%}
 .phones img{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 18px rgba(30,45,50,.22))}
 .apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px}
