@@ -20,9 +20,6 @@ ORDER = list(LANG_NAME)
 # How far each app is: "soon", "pre" (pre-registration open) or "live". One word per app changes its label and button
 # in all 14 languages. Publish a change only after Google Play really shows the app that way.
 STAGE = {"stiege": "soon", "macrolia": "soon"}
-# Languages whose Macrolia screen (img/macrolia/<lang>.webp, 540 px wide, approved by Macrolia) is here. The cards show
-# pictures only where both apps have one, so that they stay alike.
-MACROLIA_SHOT = {"bg"}
 # Macrolia's video, only for a language whose file is approved AND already on macrolia.app, e.g.
 # {"bg": "https://macrolia.app/video/….mp4"} (with a .jpg of the same name). Empty: no button anywhere.
 MACROLIA_VIDEO = {}
@@ -35,7 +32,7 @@ T = {
   "home_title": "Uplift in Life: Apps aus Wien",
   "home_desc": "Uplift in Life entwickelt ehrliche, durchdachte Apps für den Alltag: Macrolia für Kalorien und Makros, Stiege für die ÖSD-Prüfung.",
   "home_eyebrow": "Apps aus Wien",
-  "home_h1": "Apps, die im Alltag wirklich helfen.",
+  "home_h1": "Apps, die im Alltag helfen.",
   "home_lead": "Uplift in Life ist ein kleines App-Studio in Wien. Jede App macht eine Sache gründlich: einfach zu bedienen, ohne Werbung, in vielen Sprachen.",
   "apps_h2": "Unsere Apps",
   "soon": "Bald bei Google Play",
@@ -54,7 +51,7 @@ T = {
   "home_title": "Uplift in Life: apps from Vienna",
   "home_desc": "Uplift in Life makes honest, thoughtful apps for everyday life: Macrolia for calories and macros, Stiege for the ÖSD exam.",
   "home_eyebrow": "Apps from Vienna",
-  "home_h1": "Apps that actually help in everyday life.",
+  "home_h1": "Apps that help in everyday life.",
   "home_lead": "Uplift in Life is a small app studio in Vienna. Each app does one thing well: easy to use, no ads, many languages.",
   "apps_h2": "Our apps",
   "soon": "Coming soon to Google Play",
@@ -73,7 +70,7 @@ T = {
   "home_title": "Uplift in Life: приложения от Виена",
   "home_desc": "Uplift in Life прави честни и обмислени приложения за всеки ден: Macrolia за калории и макроси, Stiege за изпита ÖSD.",
   "home_eyebrow": "Приложения от Виена",
-  "home_h1": "Приложения, които наистина помагат всеки ден.",
+  "home_h1": "Приложения, които помагат всеки ден.",
   "home_lead": "Uplift in Life е малко студио за приложения във Виена. Всяко приложение прави едно нещо добре: лесно за ползване, без реклами, на много езици.",
   "apps_h2": "Нашите приложения",
   "soon": "Скоро в Google Play",
@@ -176,8 +173,16 @@ h1{font-size:clamp(34px,6vw,58px);line-height:1.05;font-weight:900;letter-spacin
 h2{font-size:clamp(24px,3.4vw,32px);line-height:1.2;margin:0 0 20px;text-wrap:balance}
 h3{margin:0 0 6px;font-size:19px}h1,h2,h3{overflow-wrap:break-word}.shero>div{min-width:0}
 .lead{font-size:clamp(18px,2.2vw,21px);color:var(--mut);max-width:40em;margin:0}
-section{padding-block:40px}
+section{padding-block:34px}
 .hero{padding-top:24px}
+.duo{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center}
+.duo>div{min-width:0}
+.duo h1{font-size:clamp(32px,4.6vw,50px)}
+/* The two phones run out of the picture at the bottom, so that they stay large and the page short. */
+.phones{display:flex;justify-content:center;gap:5%;box-sizing:border-box;width:100%;aspect-ratio:1.32;padding:6% 6% 0;overflow:hidden;border-radius:28px;background:linear-gradient(115deg,#f8e7c8 0%,#fbf3e2 42%,#dcefe2 60%,#bfe0cb 100%)}
+.phones a{flex:0 0 42%}
+.phones a+a{margin-top:10%}
+.phones img{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 18px rgba(30,45,50,.22))}
 .apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px}
 .card .top{display:flex;gap:14px;align-items:center}
@@ -199,11 +204,15 @@ section{padding-block:40px}
 .note{font-size:14px;color:var(--mut);border-top:1px solid var(--line);padding-top:16px}
 footer{border-top:1px solid var(--line);padding-block:24px;color:var(--mut);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
 footer a{color:var(--mut)}
-.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px;margin-top:24px}
-.svc>div{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;transition:border-color .2s,transform .2s}
-.svc>div:hover{border-color:var(--brand);transform:translateY(-2px)}
-.svc svg{width:52px;height:52px;padding:13px;border-radius:14px;background:var(--tint);color:var(--brand);display:block}
-.svc p{margin:0;color:var(--mut);font-size:16px}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:10px 16px;margin-top:20px;align-items:start}
+.svc details{background:var(--paper);border:1px solid var(--line);border-radius:16px}
+.svc summary{display:flex;align-items:center;gap:14px;padding:10px 16px 10px 10px;cursor:pointer;list-style:none}
+.svc summary::-webkit-details-marker{display:none}
+.svc summary::after{content:"+";margin-left:auto;font-size:24px;line-height:1;color:var(--brand)}
+.svc details[open] summary::after{content:"–"}
+.svc summary h3{margin:0;min-width:0}
+.svc svg{flex:none;width:44px;height:44px;padding:11px;border-radius:12px;background:var(--tint);color:var(--brand);display:block}
+.svc p{margin:0;padding:0 16px 16px 68px;color:var(--mut);font-size:16px}
 .cta{margin-top:18px;background:var(--tint);border-radius:18px;padding:20px 22px;display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;justify-content:space-between}
 .cta p{margin:0;font-weight:600}
 .cta .btn{margin-top:0;align-self:center}
@@ -211,7 +220,9 @@ footer a{color:var(--mut)}
 .shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 calc(-1*max(18px,env(safe-area-inset-left,0px)));padding:4px max(18px,env(safe-area-inset-left,0px)) 14px;list-style:none}
 .shots li{flex:none;width:min(66vw,250px);scroll-snap-align:center}
 .shots a{display:block;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
-.shots img{width:100%;height:auto}
+.shots img{width:100%;height:auto;display:block}
+.shots span:not([style]){display:block;padding:12px 14px 16px;font-weight:700;line-height:1.35;color:var(--brand);text-align:center;text-wrap:balance}
+.shots a{background:var(--paper);height:100%;text-decoration:none}
 
 :focus-visible{outline:3px solid var(--ac);outline-offset:3px}
 .prices{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 10px;padding:0;list-style:none;max-width:640px}
@@ -231,6 +242,7 @@ footer a{color:var(--mut)}
 .vdlg::backdrop{background:rgba(10,20,30,.78)}
 .vdlg video{display:block;width:100%;aspect-ratio:9/16;max-height:94vh;border-radius:18px;background:#000}
 .vdlg .x{position:absolute;top:-14px;right:-14px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:#111;font-size:26px;line-height:40px;cursor:pointer;z-index:1}
+@media (max-width:760px){section{padding-block:22px}.hero{padding-top:16px}.duo{grid-template-columns:1fr;gap:20px}.phones{max-width:460px;border-radius:22px}h2{margin-bottom:14px}.grid3{gap:10px}.grid3 div{padding:14px 16px}}
 .adult{margin:14px 0 0;font-weight:700}
 .small{font-size:15px;color:var(--mut)}
 .shero .btn{margin-top:20px}
@@ -328,12 +340,12 @@ def card(lang, app, href, icon, tag, txt, more="", shot="", size=(540, 760)):
 def home(lang):
     t = T[lang]; up = "../" * PREFIX[lang].count("/")
     vals = "".join(f"<div><h3>{esc(a)}</h3><p>{esc(b)}</p></div>" for a, b in t["values"])
-    svcs = "".join(f"<div>{ICONS[i]}<span><h3>{esc(a)}</h3><p>{esc(b)}</p></span></div>" for i, (a, b) in enumerate(t["svc"]))
+    svcs = "".join(f"<details><summary>{ICONS[i]}<h3>{esc(a)}</h3></summary><p>{esc(b)}</p></details>" for i, (a, b) in enumerate(t["svc"]))
     vbtn, vdlg = macrolia_video(lang)
-    pics = lang in MACROLIA_SHOT
-    cards = card(lang, "Stiege", "stiege/", f"{up}img/stiege-256.webp", tx(t["stiege_tag"]), t["stiege_txt"], shot=f"{up}img/stiege/{lang}/card.webp" if pics else "", size=(900, 700)) + "\n" + \
-        card(lang, "Macrolia", macrolia_url(lang), f"{up}img/macrolia-192.png", esc(t["macrolia_tag"]), t["macrolia_txt"], vbtn, f"{up}img/macrolia/{lang}.webp" if pics else "")
-    body = f"""<section class="hero"><div class="eyebrow">{esc(t['home_eyebrow'])}</div><h1>{esc(t['home_h1'])}</h1><p class="lead">{esc(t['home_lead'])}</p></section>
+    cards = card(lang, "Stiege", "stiege/", f"{up}img/stiege-256.webp", tx(t["stiege_tag"]), t["stiege_txt"], shot=f"{up}img/stiege/{lang}/card.webp", size=(900, 700)) + "\n" + \
+        card(lang, "Macrolia", macrolia_url(lang), f"{up}img/macrolia-192.png", esc(t["macrolia_tag"]), t["macrolia_txt"], vbtn, f"{up}img/macrolia/{lang}.webp")
+    body = f"""<section class="hero duo"><div><div class="eyebrow">{esc(t['home_eyebrow'])}</div><h1>{esc(t['home_h1'])}</h1><p class="lead">{esc(t['home_lead'])}</p></div>
+<div class="phones"><a href="stiege/"><img src="{up}img/stiege/{lang}/phone.webp" alt="Stiege" width="520" height="1100"></a><a href="{macrolia_url(lang)}"><img src="{up}img/macrolia/{lang}-phone.webp" alt="Macrolia" width="520" height="980"></a></div></section>
 <section><h2>{esc(t['apps_h2'])}</h2><div class="apps">
 {cards}
 </div></section>
@@ -363,7 +375,7 @@ def play_button(lang):
 def stiege(lang):
     t = T[lang]; up = "../" * (PREFIX[lang] + "stiege/").count("/")
     feats = "".join(f"<div><h3>{esc(a)}</h3><p>{esc(b)}</p></div>" for a, b in t["s_feat"])
-    shots = "".join(f'<li><a href="{up}img/stiege/{lang}/{i}.webp"><img src="{up}img/stiege/{lang}/{i}.webp" alt="{esc(c)}" width="720" height="1280" loading="lazy"></a></li>' for i, c in enumerate(t["s_shots"], 1))
+    shots = "".join(f'<li><a href="{up}img/stiege/{lang}/{i}.webp"><img src="{up}img/stiege/{lang}/{i}.webp" alt="" width="720" height="1105" loading="lazy"><span>{tx(c)}</span></a></li>' for i, c in enumerate(t["s_shots"], 1))
     prices = "".join(f"<li><b>{esc(a)}</b>{esc(b)}</li>" for a, b in t["s_prices"])
     eyebrow = f"""<div class="eyebrow">{esc(t['soon'])}</div>""" if STAGE["stiege"] == "soon" else ""
     btn = play_button(lang)

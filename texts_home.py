@@ -1,22 +1,22 @@
 # Texts of the shared home page that both projects agreed on 28.12.2026 (Macrolia card, language hint, video button).
-# macrolia_tag / macrolia_txt: the Bulgarian is Macrolia's own; the other languages follow it.
+# MACROLIA: both sentences come from the Macrolia project in all 14 languages; only the capital polite forms (Вам, Vam, Le) are ours.
 # HINT is written in the reader's language, because the page they see may be one they cannot read.
 
 MACROLIA = {
  "bg": ("Помага Ви да отслабнете с безопасно темпо и после да задържите теглото.", "Без забранени храни: ядете това, което обичате, в количество, което се вписва в деня Ви."),
- "de": ("Hilft Ihnen, in einem sicheren Tempo abzunehmen und das Gewicht danach zu halten.", "Ohne verbotene Lebensmittel: Sie essen, was Sie mögen, in einer Menge, die in Ihren Tag passt."),
- "en": ("Helps you lose weight at a safe pace and then keep it off.", "No forbidden foods: you eat what you like, in an amount that fits into your day."),
- "es": ("Le ayuda a perder peso a un ritmo seguro y a mantenerlo después.", "Sin alimentos prohibidos: usted come lo que le gusta, en una cantidad que encaja en su día."),
- "fr": ("Vous aide à perdre du poids à un rythme sûr, puis à le stabiliser.", "Sans aliments interdits : vous mangez ce que vous aimez, en quantité adaptée à votre journée."),
- "it": ("La aiuta a perdere peso a un ritmo sicuro e poi a mantenerlo.", "Senza cibi proibiti: mangia ciò che Le piace, in una quantità adatta alla Sua giornata."),
- "pl": ("Pomaga schudnąć w bezpiecznym tempie, a potem utrzymać wagę.", "Bez zakazanych produktów: można jeść to, co się lubi, w ilości, która mieści się w planie dnia."),
- "nl": ("Helpt u om in een veilig tempo af te vallen en daarna op gewicht te blijven.", "Geen verboden voedsel: u eet wat u lekker vindt, in een hoeveelheid die in uw dag past."),
- "ro": ("Vă ajută să slăbiți într-un ritm sigur și apoi să vă mențineți greutatea.", "Fără alimente interzise: mâncați ce vă place, într-o cantitate care se potrivește zilei dumneavoastră."),
- "el": ("Σας βοηθά να χάσετε βάρος με ασφαλή ρυθμό και μετά να το διατηρήσετε.", "Χωρίς απαγορευμένες τροφές: τρώτε ό,τι σας αρέσει, σε ποσότητα που ταιριάζει στη μέρα σας."),
- "ru": ("Помогает Вам похудеть в безопасном темпе, а потом удержать вес.", "Без запрещённых продуктов: Вы едите то, что любите, в количестве, которое вписывается в Ваш день."),
- "uk": ("Допомагає Вам схуднути в безпечному темпі, а потім утримати вагу.", "Без заборонених продуктів: Ви їсте те, що любите, у кількості, яка вписується у Ваш день."),
- "tr": ("Güvenli bir tempoda kilo vermenize ve sonra kilonuzu korumanıza yardım eder.", "Yasak yiyecek yok: sevdiğiniz şeyleri, gününüze uyan miktarda yersiniz."),
- "sr": ("Pomaže Vam da smršate bezbednim tempom i da posle zadržite težinu.", "Bez zabranjenih namirnica: jedete ono što volite, u količini koja se uklapa u Vaš dan."),
+ "de": ("Hilft Ihnen, in einem sicheren Tempo abzunehmen und Ihr Gewicht danach zu halten.", "Keine verbotenen Lebensmittel: Essen Sie, was Ihnen schmeckt, in Mengen, die zu Ihrem Tag passen."),
+ "en": ("Helps you lose weight at a safe pace and then keep it off.", "No forbidden foods: eat what you love, in amounts that fit your day."),
+ "es": ("Le ayuda a perder peso a un ritmo seguro y, después, a mantener su peso.", "Sin alimentos prohibidos: coma lo que le gusta, en la cantidad que encaje en su día."),
+ "fr": ("Vous aide à perdre du poids à un rythme sûr, puis à maintenir votre poids.", "Aucun aliment interdit : mangez ce que vous aimez, en quantité adaptée à votre journée."),
+ "it": ("La aiuta a perdere peso a un ritmo sicuro e poi a mantenere il peso raggiunto.", "Nessun cibo vietato: mangi ciò che Le piace, nella quantità adatta alla Sua giornata."),
+ "pl": ("Pomaga schudnąć w bezpiecznym tempie, a potem utrzymać wagę.", "Bez zakazanych produktów: można jeść to, co się lubi, w ilości dopasowanej do danego dnia."),
+ "nl": ("Helpt u in een veilig tempo af te vallen en daarna op gewicht te blijven.", "Geen verboden voedsel: eet wat u lekker vindt, in een hoeveelheid die in uw dag past."),
+ "ro": ("Vă ajută să slăbiți într-un ritm sigur și apoi să vă mențineți greutatea.", "Fără alimente interzise: mâncați ce vă place, în cantitatea potrivită pentru ziua dumneavoastră."),
+ "el": ("Σας βοηθά να χάσετε βάρος με ασφαλή ρυθμό και μετά να διατηρήσετε το βάρος σας.", "Χωρίς απαγορευμένες τροφές: τρώτε ό,τι σας αρέσει, σε ποσότητα που ταιριάζει στη μέρα σας."),
+ "ru": ("Помогает Вам похудеть в безопасном темпе, а потом удержать вес.", "Без запретных продуктов: ешьте то, что любите, в количестве, которое вписывается в Ваш день."),
+ "uk": ("Допомагає Вам схуднути в безпечному темпі, а потім утримати вагу.", "Без заборонених продуктів: їжте те, що любите, у кількості, яка підходить для Вашого дня."),
+ "tr": ("Güvenli bir tempoda zayıflamanıza ve ardından kilonuzu korumanıza yardımcı olur.", "Yasak yiyecek yok: Sevdiğiniz yemekleri gününüze uygun miktarda yiyin."),
+ "sr": ("Pomaže Vam da smršate bezbednim tempom, a zatim da zadržite težinu.", "Bez zabranjene hrane: jedite ono što volite, u količini koja se uklapa u Vaš dan."),
 }
 
 # (sentence, link)
