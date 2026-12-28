@@ -9,7 +9,7 @@ import html, json, os
 from texts_i18n import T_EXTRA
 from texts_stiege import STIEGE
 from texts_home import MACROLIA, HINT, VIDEO, STORYBOOK
-from texts_get import GET, STIEGE_GET, MACROLIA_GET
+from texts_get import GET, STIEGE_GET, MACROLIA_GET, MACROLIA_FIRST
 from legal_texts import LEGAL
 from texts_services import SERVICES
 import re
@@ -373,7 +373,7 @@ def apps(lang):
          "tag": t["stiege_tag"], "txt": "", "lists": stiege_lists(lang)},
         {"key": "macrolia", "name": "Macrolia", "bg": "#bfe0cb", "url": macrolia_url(lang), "icon": "macrolia-192.png",
          "phone": (f"macrolia/{lang}-phone.webp", 520, 1106), "shot": (f"macrolia/{lang}.webp", 540, 760),
-         "tag": t["macrolia_tag"], "txt": "", "lists": MACROLIA_GET[lang]},
+         "tag": t["macrolia_tag"], "txt": MACROLIA_FIRST[lang], "lists": MACROLIA_GET[lang]},
         {"key": "storybook", "name": "Enchanted Storybook", "bg": "#b9d3e4", "url": None, "icon": "storybook-256.webp",
          "phone": (f"storybook/{lang}-phone.webp", 520, 1106) if lang in STORYBOOK_SCREENS else None,
          "shot": (f"storybook/{lang if lang in STORYBOOK_SCREENS else 'card'}.webp", 900, 700),
