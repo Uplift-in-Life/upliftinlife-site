@@ -47,6 +47,7 @@ section{padding-block:34px}
 .goal{font-size:20px;line-height:1.35;font-weight:700;color:var(--ink);text-wrap:pretty}
 .shero .goal{font-size:clamp(20px,2.6vw,25px);margin:0 0 10px}
 .get{border-block:1px solid var(--line)}
+.get:last-child{border-bottom:0}
 .get summary{display:flex;align-items:center;gap:12px;min-height:52px;cursor:pointer;list-style:none;font-weight:700;color:var(--brand)}
 .get summary::-webkit-details-marker{display:none}
 .get summary{position:relative}
@@ -83,6 +84,7 @@ footer a{color:var(--mut)}
 .svc summary::-webkit-details-marker{display:none}
 .svc summary::after{content:"+";margin-left:auto;font-size:24px;line-height:1;color:var(--brand)}
 .svc details[open] summary::after{content:"–"}
+.svc details:last-child:nth-child(odd){grid-column:1/-1}
 .svc summary h3{margin:0;min-width:0}
 .svc svg{flex:none;width:44px;height:44px;padding:11px;border-radius:12px;background:var(--tint);color:var(--brand);display:block}
 .svc p{margin:0;padding:0 16px 16px 68px;color:var(--mut);font-size:16px}

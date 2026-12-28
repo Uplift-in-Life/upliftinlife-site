@@ -9,7 +9,7 @@ import html, json, os
 from texts_i18n import T_EXTRA
 from texts_stiege import STIEGE
 from texts_home import MACROLIA, HINT, VIDEO, STORYBOOK
-from texts_get import GET, STIEGE_GET, MACROLIA_GET, MACROLIA_FIRST
+from texts_get import GET, STIEGE_GET, MACROLIA_GET, MACROLIA_FIRST, STORYBOOK_GET
 from legal_texts import LEGAL
 from texts_services import SERVICES
 import re
@@ -30,6 +30,9 @@ MACROLIA_VIDEO = {
 }
 # Off: no button anywhere. Turn on only after a person has really opened all three addresses.
 MACROLIA_VIDEO_ON = False
+# The services "promotional videos" and "print design" (the last two in texts_services.py). Off: five services are shown.
+# Turn on only after the company is registered for this work and Jordanka has said yes.
+DESIGN_SERVICES_ON = False
 STIEGE_PLAY = "https://play.google.com/store/apps/details?id=app.stiege"
 CITY = {"de": "Wien", "en": "Vienna", "bg": "Виена", "es": "Viena", "fr": "Vienne", "it": "Vienna", "pl": "Wiedeń", "nl": "Wenen", "ro": "Viena", "el": "Βιέννη", "ru": "Вена", "uk": "Відень", "tr": "Viyana", "sr": "Beč"}
 PREFIX = {l: ("" if l == "de" else l + "/") for l in LANGS}
@@ -40,14 +43,13 @@ T = {
   "home_desc": "Uplift in Life entwickelt ehrliche, durchdachte Apps für den Alltag: Macrolia für Kalorien und Makros, Stiege für die ÖSD-Prüfung.",
   "home_eyebrow": "Apps aus Wien",
   "home_h1": "Apps, die im Alltag helfen.",
-  "home_lead": "Uplift in Life ist ein kleines App-Studio in Wien. Jede App macht eine Sache gründlich: einfach zu bedienen, ohne Werbung, in vielen Sprachen.",
+  "home_lead": "Uplift in Life ist ein kleines App-Studio in Wien. Jede App macht eine Sache gründlich: einfach zu bedienen und ohne Werbung.",
   "apps_h2": "Unsere Apps",
   "soon": "Bald bei Google Play",
   "more": "Mehr erfahren",
-  "values_h2": "Wofür wir stehen",
-  "values": [("Einfach", "Vom ersten Tag an verständlich, ohne Anleitung."),
-             ("Ohne Werbung", "Keine Tricks und keine ständigen Kaufaufforderungen."),
-             ("Viele Sprachen", "Menü und Erklärungen in 14 Sprachen.")],
+  "values_h2": "Jede unserer Apps ist:",
+  "values": [("Einfach zu bedienen", "Vom ersten Tag an verständlich, ohne Anleitung."),
+             ("Werbefrei", "Keine Tricks und keine ständigen Kaufaufforderungen.")],
   "imp_title": "Impressum",
   "imp_body": "<p><b>Uplift in Life</b><br>Stolberggasse 31–33/1/14<br>1050 Wien, Österreich<br><a href=\"mailto:support@upliftinlife.com\">support@upliftinlife.com</a></p><p>Die vollständigen Angaben zum Unternehmen (Firmenbuch, UID) werden nach der Gründung im Jänner 2027 ergänzt.</p>",
   "privacy": "Datenschutz",
@@ -59,14 +61,13 @@ T = {
   "home_desc": "Uplift in Life makes honest, thoughtful apps for everyday life: Macrolia for calories and macros, Stiege for the ÖSD exam.",
   "home_eyebrow": "Apps from Vienna",
   "home_h1": "Apps that help in everyday life.",
-  "home_lead": "Uplift in Life is a small app studio in Vienna. Each app does one thing well: easy to use, no ads, many languages.",
+  "home_lead": "Uplift in Life is a small app studio in Vienna. Each app does one thing well: easy to use and without ads.",
   "apps_h2": "Our apps",
   "soon": "Coming soon to Google Play",
   "more": "Learn more",
-  "values_h2": "What we stand for",
-  "values": [("Simple", "Clear from day one, no manual needed."),
-             ("No ads", "No tricks and no constant requests to pay."),
-             ("Many languages", "Menus and explanations in 14 languages.")],
+  "values_h2": "Every app we make is:",
+  "values": [("Easy to use", "Clear from day one, no manual needed."),
+             ("Ad-free", "No tricks and no constant requests to pay.")],
   "imp_title": "Legal notice",
   "imp_body": "<p><b>Uplift in Life</b><br>Stolberggasse 31–33/1/14<br>1050 Vienna, Austria<br><a href=\"mailto:support@upliftinlife.com\">support@upliftinlife.com</a></p><p>Full company details (register number, VAT ID) will be added after the company is founded in January 2027.</p>",
   "privacy": "Privacy",
@@ -78,14 +79,13 @@ T = {
   "home_desc": "Uplift in Life прави честни и обмислени приложения за всеки ден: Macrolia за калории и макроси, Stiege за изпита ÖSD.",
   "home_eyebrow": "Приложения от Виена",
   "home_h1": "Приложения, които помагат всеки ден.",
-  "home_lead": "Uplift in Life е малко студио за приложения във Виена. Всяко приложение прави едно нещо добре: лесно за ползване, без реклами, на много езици.",
+  "home_lead": "Uplift in Life е малко студио за приложения във Виена. Всяко приложение прави едно нещо добре: лесно за ползване и без реклами.",
   "apps_h2": "Нашите приложения",
   "soon": "Скоро в Google Play",
   "more": "Научете повече",
-  "values_h2": "В какво вярваме",
-  "values": [("Лесно", "Приложенията са ясни още от първия ден, без нужда от упътване."),
-             ("Без реклами", "Без трикове и без постоянни покани за плащане."),
-             ("Много езици", "Меню и обяснения на 14 езика.")],
+  "values_h2": "Всяко наше приложение е:",
+  "values": [("Лесно за ползване", "Приложенията са ясни още от първия ден, без нужда от упътване."),
+             ("Без реклами", "Без трикове и без постоянни покани за плащане.")],
   "imp_title": "Impressum",
   "imp_body": "<p><b>Uplift in Life</b><br>Stolberggasse 31–33/1/14<br>1050 Виена, Австрия<br><a href=\"mailto:support@upliftinlife.com\">support@upliftinlife.com</a></p><p>Пълните данни на фирмата (фирмен регистър, ДДС номер) ще бъдат добавени след регистрацията ѝ през януари 2027.</p>",
   "privacy": "Поверителност",
@@ -201,6 +201,7 @@ section{padding-block:34px}
 .goal{font-size:20px;line-height:1.35;font-weight:700;color:var(--ink);text-wrap:pretty}
 .shero .goal{font-size:clamp(20px,2.6vw,25px);margin:0 0 10px}
 .get{border-block:1px solid var(--line)}
+.get:last-child{border-bottom:0}
 .get summary{display:flex;align-items:center;gap:12px;min-height:52px;cursor:pointer;list-style:none;font-weight:700;color:var(--brand)}
 .get summary::-webkit-details-marker{display:none}
 .get summary{position:relative}
@@ -237,6 +238,7 @@ footer a{color:var(--mut)}
 .svc summary::-webkit-details-marker{display:none}
 .svc summary::after{content:"+";margin-left:auto;font-size:24px;line-height:1;color:var(--brand)}
 .svc details[open] summary::after{content:"–"}
+.svc details:last-child:nth-child(odd){grid-column:1/-1}
 .svc summary h3{margin:0;min-width:0}
 .svc svg{flex:none;width:44px;height:44px;padding:11px;border-radius:12px;background:var(--tint);color:var(--brand);display:block}
 .svc p{margin:0;padding:0 16px 16px 68px;color:var(--mut);font-size:16px}
@@ -338,11 +340,14 @@ def macrolia_url(lang): return f"https://macrolia.app/{'' if lang == 'en' else l
 def stage_label(app, lang): return {"soon": T[lang]["soon"], "pre": STAGE_T[lang][0], "live": STAGE_T[lang][1]}[STAGE[app]]
 
 _SV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
-ICONS = [  # website, booking, social media, custom software
+ICONS = [  # in the order of the services: mobile app, website, booking, custom software, social media, video, print
+ _SV + '<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>',
  _SV + '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M3 8h18M8 21h8M12 17v4"/></svg>',
  _SV + '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15.5l2 2 4-4"/></svg>',
- _SV + '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.8A8 8 0 1 1 21 12z"/><path d="M12 15.5s-3.5-2-3.5-4.2a1.9 1.9 0 0 1 3.5-1 1.9 1.9 0 0 1 3.5 1c0 2.2-3.5 4.2-3.5 4.2z"/></svg>',
  _SV + '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg>',
+ _SV + '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.8A8 8 0 1 1 21 12z"/><path d="M12 15.5s-3.5-2-3.5-4.2a1.9 1.9 0 0 1 3.5-1 1.9 1.9 0 0 1 3.5 1c0 2.2-3.5 4.2-3.5 4.2z"/></svg>',
+ _SV + '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10 9l5 3-5 3z"/></svg>',
+ _SV + '<rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 2.5v3M12 2.5v3M16 2.5v3M7.5 17.5l3-4 2.5 2.5 1.5-1.5 2 3zM15.5 10.5h.01"/></svg>',
 ]
 
 def macrolia_video(lang):
@@ -384,7 +389,7 @@ def apps(lang):
         {"key": "storybook", "name": "Enchanted Storybook", "bg": "#b9d3e4", "url": None, "icon": "storybook-256.webp",
          "phone": (f"storybook/{lang}-phone.webp", 520, 1106) if lang in STORYBOOK_SCREENS else None,
          "shot": (f"storybook/{lang if lang in STORYBOOK_SCREENS else 'card'}.webp", 900, 700),
-         "tag": t["storybook_tag"], "txt": t["storybook_txt"], "lists": []},
+         "tag": t["storybook_tag"], "txt": t["storybook_txt"], "lists": [("", STORYBOOK_GET[lang])]},
     ]
 
 def stiege_lists(lang):
@@ -410,14 +415,14 @@ def card(lang, a, up, more=""):
     img = f'<img src="{up}img/{src}" alt="" width="{w}" height="{h}">'
     pic = f'<a class="shot" href="{url}" tabindex="-1" aria-hidden="true">{img}</a>' if url else f'<span class="shot">{img}</span>'
     btns = (f'<a class="btn" href="{url}">{esc(T[lang]["more"])}</a>' if url else "") + more
-    inner = (f"<p>{esc(a['txt'])}</p>" if a["txt"] else "") + "".join(f"<h4>{esc(h)}</h4>{ticks(x)}" for h, x in a["lists"])
+    inner = (f"<p>{esc(a['txt'])}</p>" if a["txt"] else "") + "".join((f"<h4>{esc(h)}</h4>" if h else "") + ticks(x) for h, x in a["lists"])
     get = f'<details class="get"><summary>{esc(GET[lang][0])}</summary>{inner}</details>'
     return f"""<div class="card">{pic}<div class="top"><img src="{up}img/{a['icon']}" alt="" width="64" height="64"><div><h3>{esc(a['name'])}</h3><span class="pill">{esc(stage_label(a['key'], lang))}</span></div></div><p class="goal">{tx(a['tag'])}</p>{get}{f'<div class="btns">{btns}</div>' if btns else ""}</div>"""
 
 def home(lang):
     t = T[lang]; up = "../" * PREFIX[lang].count("/")
     vals = "".join(f"<div><h3>{esc(a)}</h3><p>{esc(b)}</p></div>" for a, b in t["values"])
-    svcs = "".join(f"<details><summary>{ICONS[i]}<h3>{esc(a)}</h3></summary><p>{esc(b)}</p></details>" for i, (a, b) in enumerate(t["svc"]))
+    svcs = "".join(f"<details><summary>{ICONS[i]}<h3>{esc(a)}</h3></summary><p>{esc(b)}</p></details>" for i, (a, b) in enumerate(t["svc"][:None if DESIGN_SERVICES_ON else -2]))
     vbtn, vdlg = macrolia_video(lang)
     cards = "\n".join(card(lang, a, up, vbtn if a["key"] == "macrolia" else "") for a in apps(lang))
     body = f"""<section class="hero duo{' wide' if sum(bool(a['phone']) for a in apps(lang)) > 2 else ''}"><div><div class="eyebrow">{esc(t['home_eyebrow'])}</div><h1>{esc(t['home_h1'])}</h1><p class="lead">{esc(t['home_lead'])}</p></div>

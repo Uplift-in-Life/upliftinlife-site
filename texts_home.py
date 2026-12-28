@@ -46,22 +46,22 @@ VIDEO = {
  "tr": ("Videoyu izleyin", "Kapat"), "sr": ("Pogledajte video", "Zatvorite"),
 }
 
-# Enchanted Storybook: (card line 1, card line 2, end of the home page description for search engines).
+# Enchanted Storybook: (goal, its languages by name, end of the home page description for search engines).
 # The Bulgarian line 1 is the subtitle on the app's own start screen. The app is still in the making, so line 2 speaks of
 # the future; no counts of stories. The other 13 languages are our translation, not yet checked by that project.
 STORYBOOK = {
- "bg": ("Вълшебни приказки за лека нощ.", "Приказките ще са на много езици, с възможност за два езика наведнъж. Без реклами.", "Enchanted Storybook за приказки за лека нощ"),
- "de": ("Zauberhafte Gutenachtgeschichten.", "Die Geschichten wird es in vielen Sprachen geben, auf Wunsch in zwei Sprachen zugleich. Ohne Werbung.", "Enchanted Storybook für Gutenachtgeschichten"),
- "en": ("Magical bedtime stories.", "The stories will come in many languages, with the option of two languages at once. No ads.", "Enchanted Storybook for bedtime stories"),
- "es": ("Cuentos mágicos para dormir.", "Los cuentos estarán en muchos idiomas, con la opción de dos idiomas a la vez. Sin anuncios.", "Enchanted Storybook para cuentos antes de dormir"),
- "fr": ("Des histoires magiques pour s’endormir.", "Les histoires seront proposées en plusieurs langues, avec la possibilité d’en choisir deux à la fois. Sans publicité.", "Enchanted Storybook pour les histoires du soir"),
- "it": ("Fiabe magiche della buonanotte.", "Le fiabe saranno in molte lingue, con la possibilità di averne due insieme. Senza pubblicità.", "Enchanted Storybook per le fiabe della buonanotte"),
- "pl": ("Magiczne bajki na dobranoc.", "Bajki będą dostępne w wielu językach, z możliwością wyboru dwóch języków naraz. Bez reklam.", "Enchanted Storybook z bajkami na dobranoc"),
- "nl": ("Betoverende verhalen voor het slapengaan.", "De verhalen komen er in veel talen, desgewenst in twee talen tegelijk. Zonder reclame.", "Enchanted Storybook voor verhalen voor het slapengaan"),
- "ro": ("Povești magice de noapte bună.", "Poveștile vor fi în multe limbi, cu posibilitatea de a alege două limbi deodată. Fără reclame.", "Enchanted Storybook pentru povești de noapte bună"),
- "el": ("Μαγικά παραμύθια για καληνύχτα.", "Τα παραμύθια θα υπάρχουν σε πολλές γλώσσες, με δυνατότητα για δύο γλώσσες μαζί. Χωρίς διαφημίσεις.", "Enchanted Storybook για παραμύθια πριν τον ύπνο"),
- "ru": ("Волшебные сказки на ночь.", "Сказки будут на многих языках, с возможностью выбрать два языка сразу. Без рекламы.", "Enchanted Storybook для сказок на ночь"),
- "uk": ("Чарівні казки на ніч.", "Казки будуть багатьма мовами, з можливістю вибрати дві мови одночасно. Без реклами.", "Enchanted Storybook для казок на ніч"),
- "tr": ("Büyülü uyku masalları.", "Masallar birçok dilde olacak; aynı anda iki dil seçilebilecek. Reklamsız.", "uyku masalları için Enchanted Storybook"),
- "sr": ("Čarobne priče za laku noć.", "Priče će biti na mnogim jezicima, sa mogućnošću izbora dva jezika odjednom. Bez reklama.", "Enchanted Storybook za priče za laku noć"),
+ "bg": ("Вълшебни приказки за лека нощ.", "Приказките ще са на 14 езика: английски, български, гръцки, испански, италиански, немски, нидерландски, полски, румънски, руски, сръбски, турски, украински и френски.", "Enchanted Storybook за приказки за лека нощ"),
+ "de": ("Zauberhafte Gutenachtgeschichten.", "Die Geschichten wird es in 14 Sprachen geben: Bulgarisch, Deutsch, Englisch, Französisch, Griechisch, Italienisch, Niederländisch, Polnisch, Rumänisch, Russisch, Serbisch, Spanisch, Türkisch und Ukrainisch.", "Enchanted Storybook für Gutenachtgeschichten"),
+ "en": ("Magical bedtime stories.", "The stories will come in 14 languages: Bulgarian, Dutch, English, French, German, Greek, Italian, Polish, Romanian, Russian, Serbian, Spanish, Turkish and Ukrainian.", "Enchanted Storybook for bedtime stories"),
+ "es": ("Cuentos mágicos para dormir.", "Los cuentos estarán en 14 idiomas: alemán, búlgaro, español, francés, griego, inglés, italiano, neerlandés, polaco, rumano, ruso, serbio, turco y ucraniano.", "Enchanted Storybook para cuentos antes de dormir"),
+ "fr": ("Des histoires magiques pour s’endormir.", "Les histoires seront proposées en 14 langues : allemand, anglais, bulgare, espagnol, français, grec, italien, néerlandais, polonais, roumain, russe, serbe, turc et ukrainien.", "Enchanted Storybook pour les histoires du soir"),
+ "it": ("Fiabe magiche della buonanotte.", "Le fiabe saranno in 14 lingue: bulgaro, francese, greco, inglese, italiano, olandese, polacco, rumeno, russo, serbo, spagnolo, tedesco, turco e ucraino.", "Enchanted Storybook per le fiabe della buonanotte"),
+ "pl": ("Magiczne bajki na dobranoc.", "Bajki będą dostępne w 14 językach: angielskim, bułgarskim, francuskim, greckim, hiszpańskim, niderlandzkim, niemieckim, polskim, rosyjskim, rumuńskim, serbskim, tureckim, ukraińskim i włoskim.", "Enchanted Storybook z bajkami na dobranoc"),
+ "nl": ("Betoverende verhalen voor het slapengaan.", "De verhalen komen er in 14 talen: Bulgaars, Duits, Engels, Frans, Grieks, Italiaans, Nederlands, Oekraïens, Pools, Roemeens, Russisch, Servisch, Spaans en Turks.", "Enchanted Storybook voor verhalen voor het slapengaan"),
+ "ro": ("Povești magice de noapte bună.", "Poveștile vor fi în 14 limbi: bulgară, engleză, franceză, germană, greacă, italiană, neerlandeză, polonă, română, rusă, sârbă, spaniolă, turcă și ucraineană.", "Enchanted Storybook pentru povești de noapte bună"),
+ "el": ("Μαγικά παραμύθια για καληνύχτα.", "Τα παραμύθια θα υπάρχουν σε 14 γλώσσες: αγγλικά, βουλγαρικά, γαλλικά, γερμανικά, ελληνικά, ισπανικά, ιταλικά, ολλανδικά, ουκρανικά, πολωνικά, ρουμανικά, ρωσικά, σερβικά και τουρκικά.", "Enchanted Storybook για παραμύθια πριν τον ύπνο"),
+ "ru": ("Волшебные сказки на ночь.", "Сказки будут на 14 языках: английском, болгарском, греческом, испанском, итальянском, немецком, нидерландском, польском, румынском, русском, сербском, турецком, украинском и французском.", "Enchanted Storybook для сказок на ночь"),
+ "uk": ("Чарівні казки на ніч.", "Казки будуть 14 мовами: англійською, болгарською, грецькою, іспанською, італійською, нідерландською, німецькою, польською, румунською, російською, сербською, турецькою, українською та французькою.", "Enchanted Storybook для казок на ніч"),
+ "tr": ("Büyülü uyku masalları.", "Masallar 14 dilde olacak: Almanca, Bulgarca, Felemenkçe, Fransızca, İngilizce, İspanyolca, İtalyanca, Lehçe, Romence, Rusça, Sırpça, Türkçe, Ukraynaca ve Yunanca.", "uyku masalları için Enchanted Storybook"),
+ "sr": ("Čarobne priče za laku noć.", "Priče će biti na 14 jezika: bugarskom, engleskom, francuskom, grčkom, holandskom, italijanskom, nemačkom, poljskom, rumunskom, ruskom, srpskom, španskom, turskom i ukrajinskom.", "Enchanted Storybook za priče za laku noć"),
 }
