@@ -2,10 +2,12 @@
 """Static site for upliftinlife.com (company page + one page per app).
 
 Run `python3 build.py`; it writes HTML into docs/ (served by GitHub Pages).
-Languages: de (root), en, bg. Texts live in T below.
+Languages: 14, de is the root. Texts: home page in T below (de, en, bg) and texts_i18n.py; everything about Stiege in
+texts_stiege.py; IT services in texts_services.py; Terms and Privacy in legal_texts.py (copied from the app).
 """
-import html, os
-from texts_i18n import T_EXTRA, FORMAL
+import html, json, os
+from texts_i18n import T_EXTRA
+from texts_stiege import STIEGE
 from legal_texts import LEGAL
 from texts_services import SERVICES
 import re
@@ -14,6 +16,11 @@ DOMAIN = "https://upliftinlife.com"
 LANGS = ["de", "en", "bg", "es", "fr", "it", "pl", "nl", "ro", "el", "ru", "uk", "tr", "sr"]
 LANG_NAME = {"bg": "Български", "en": "English", "de": "Deutsch", "es": "Español", "fr": "Français", "it": "Italiano", "pl": "Polski", "nl": "Nederlands", "ro": "Română", "el": "Ελληνικά", "ru": "Русский", "uk": "Українська", "tr": "Türkçe", "sr": "Srpski"}
 ORDER = list(LANG_NAME)
+# How far each app is: "soon", "pre" (pre-registration open) or "live". One word per app changes its label and button
+# in all 14 languages. Publish a change only after Google Play really shows the app that way.
+STAGE = {"stiege": "soon", "macrolia": "soon"}
+STIEGE_PLAY = "https://play.google.com/store/apps/details?id=app.stiege"
+CITY = {"de": "Wien", "en": "Vienna", "bg": "Виена", "es": "Viena", "fr": "Vienne", "it": "Vienna", "pl": "Wiedeń", "nl": "Wenen", "ro": "Viena", "el": "Βιέννη", "ru": "Вена", "uk": "Відень", "tr": "Viyana", "sr": "Beč"}
 PREFIX = {l: ("" if l == "de" else l + "/") for l in LANGS}
 
 T = {
@@ -26,30 +33,12 @@ T = {
   "apps_h2": "Unsere Apps",
   "macrolia_tag": "Kalorien & Makros",
   "macrolia_txt": "Genaue Kalorien und Makros vom Etikett, mit Ihren Rezepten, Portionen und Zielen.",
-  "stiege_tag": "Hilft Ihnen bei der Vorbereitung auf die ÖSD-Prüfung A1–C1",
-  "stiege_txt": "Gleicher Aufbau, gleiche Aufgabentypen, gleiche Zeit wie bei der ÖSD-Prüfung. Die Texte sind neu.",
   "soon": "Bald bei Google Play",
   "more": "Mehr erfahren",
   "values_h2": "Wofür wir stehen",
   "values": [("Einfach", "Vom ersten Tag an verständlich, ohne Anleitung."),
              ("Ohne Werbung", "Keine Werbung, keine Tricks, keine ständigen Kaufaufforderungen."),
              ("Viele Sprachen", "Menü und Erklärungen in 14 Sprachen.")],
-  "s_title": "Stiege: Hilfe bei der Vorbereitung auf die ÖSD-Prüfung A1–C1",
-  "s_desc": "Üben Sie Lesen, Hören, Schreiben und Sprechen im Format der ÖSD-Prüfung, A1 bis C1. Mit Tagesplan bis zum Prüfungstermin und KI-Feedback.",
-  "s_h1": "Stufe für Stufe zur ÖSD-Prüfung.",
-  "s_lead": "Gleicher Aufbau, gleiche Aufgabentypen, gleiche Zeit wie bei der ÖSD-Prüfung. Die Texte sind neu, das Format ist dasselbe.",
-  "s_name": "Warum „Stiege“?",
-  "s_name_txt": "In Wien heißt das Stiegenhaus „Stiege“. Wie beim Hinaufgehen kommen Sie Stufe für Stufe an Ihr Ziel: die bestandene Prüfung.",
-  "s_feat_h2": "Was Stiege kann",
-  "s_feat": [("Alle vier Teile", "Lesen, Hören, Schreiben und Sprechen für die Niveaus A1, A2, B1, B2 und C1."),
-             ("Wie bei der Prüfung", "Aufgabentypen, Reihenfolge und Zeiten nach den offiziellen Modellsätzen. Auf Wunsch mit Prüfungs-Timer."),
-             ("Tagesplan bis zum Termin", "Sie geben Ihr Prüfungsdatum ein, Stiege plant jeden Tag. Verpasste Tage werden ohne Strafe verteilt."),
-             ("Feedback zu Schreiben und Sprechen", "Eine KI bewertet Ihre Texte nach den Kriterien der Prüfung und zeigt, was fehlt."),
-             ("Struktur statt Auswendiglernen", "Sie lernen den Aufbau eines Textes und füllen ihn mit Ihren eigenen Sätzen."),
-             ("Österreichische Themen", "Standarddeutsch, wie bei der Prüfung verlangt, mit Wörtern und Themen aus Österreich.")],
-  "s_free_h2": "Kostenlos testen",
-  "s_free_txt": "Ohne Abo können Sie jedes Niveau ausprobieren: eine Aufgabe aus jedem Prüfungsteil, auf A1 auch die erste Probeprüfung, dazu eine KI-Bewertung für Schreiben und eine für Sprechen. Danach: 7,99 € im Monat, 21,99 € für 3 Monate oder 69,99 € im Jahr. Ohne Werbung.",
-  "s_note": "Stiege ist ein unabhängiges Übungsprogramm und steht in keiner Verbindung zum Österreichischen Sprachdiplom Deutsch (ÖSD). Alle Texte und Aufnahmen sind eigene Inhalte.",
   "imp_title": "Impressum",
   "imp_body": "<p><b>Uplift in Life</b><br>Stolberggasse 31–33/1/14<br>1050 Wien, Österreich<br><a href=\"mailto:support@upliftinlife.com\">support@upliftinlife.com</a></p><p>Die vollständigen Angaben zum Unternehmen (Firmenbuch, UID) werden nach der Gründung im Jänner 2027 ergänzt.</p>",
   "privacy": "Datenschutz",
@@ -65,30 +54,12 @@ T = {
   "apps_h2": "Our apps",
   "macrolia_tag": "Calories & macros",
   "macrolia_txt": "Accurate calories and macros from the label, with your recipes, portions and goals.",
-  "stiege_tag": "Helps you prepare for the ÖSD exam A1–C1",
-  "stiege_txt": "Same structure, same task types, same time as the ÖSD exam. The texts are new.",
   "soon": "Coming soon to Google Play",
   "more": "Learn more",
   "values_h2": "What we stand for",
   "values": [("Simple", "Clear from day one, no manual needed."),
              ("No ads", "No ads, no tricks, no constant requests to pay."),
              ("Many languages", "Menus and explanations in 14 languages.")],
-  "s_title": "Stiege: helps you prepare for the ÖSD exam A1–C1",
-  "s_desc": "Practise reading, listening, writing and speaking in the ÖSD exam format, A1 to C1. With a daily plan up to your exam date and AI feedback.",
-  "s_h1": "Step by step to the ÖSD exam.",
-  "s_lead": "Same structure, same task types, same time as the ÖSD exam. The texts are new, the format is the same.",
-  "s_name": "Why “Stiege”?",
-  "s_name_txt": "In Vienna, a staircase is called a “Stiege”. Like climbing the stairs, you reach your goal one step at a time: passing the exam.",
-  "s_feat_h2": "What Stiege does",
-  "s_feat": [("All four parts", "Reading, listening, writing and speaking for levels A1, A2, B1, B2 and C1."),
-             ("Like the real exam", "Task types, order and timing follow the official model tests. Exam timer if you want it."),
-             ("A daily plan to your exam date", "Enter your exam date and Stiege plans every day. Missed days are spread out, without penalty."),
-             ("Feedback on writing and speaking", "AI rates your texts by the exam criteria and shows what is missing."),
-             ("Structure, not memorising", "You learn how a text is built and fill it with your own sentences."),
-             ("Austrian topics", "Standard German, as the exam requires, with words and topics from Austria.")],
-  "s_free_h2": "Try it for free",
-  "s_free_txt": "Without a subscription you can try every level: one task from each part of the exam, on A1 also the first mock exam, plus one AI evaluation for writing and one for speaking. After that: €7.99 a month, €21.99 for 3 months or €69.99 a year. No ads.",
-  "s_note": "Stiege is an independent practice app and is not affiliated with the Österreichisches Sprachdiplom Deutsch (ÖSD). All texts and recordings are our own.",
   "imp_title": "Legal notice",
   "imp_body": "<p><b>Uplift in Life</b><br>Stolberggasse 31–33/1/14<br>1050 Vienna, Austria<br><a href=\"mailto:support@upliftinlife.com\">support@upliftinlife.com</a></p><p>Full company details (register number, VAT ID) will be added after the company is founded in January 2027.</p>",
   "privacy": "Privacy",
@@ -103,31 +74,13 @@ T = {
   "home_lead": "Uplift in Life е малко студио за приложения във Виена. Всяко приложение прави едно нещо добре: лесно за ползване, без реклами, на много езици.",
   "apps_h2": "Нашите приложения",
   "macrolia_tag": "Калории и макроси",
-  "macrolia_txt": "Точни калории и макроси от етикета, с твоите рецепти, порции и цели.",
-  "stiege_tag": "Помага ти да се подготвиш за изпита ÖSD A1–C1",
-  "stiege_txt": "Същата структура, същите видове задачи и същото време като на изпита ÖSD. Текстовете са нови.",
+  "macrolia_txt": "Точни калории и макроси от етикета, с Вашите рецепти, порции и цели.",
   "soon": "Скоро в Google Play",
-  "more": "Научи повече",
+  "more": "Научете повече",
   "values_h2": "В какво вярваме",
-  "values": [("Лесно", "Ясни още от първия ден, без нужда от упътване."),
+  "values": [("Лесно", "Приложенията са ясни още от първия ден, без нужда от упътване."),
              ("Без реклами", "Без реклами, без трикове, без постоянни покани за плащане."),
              ("Много езици", "Меню и обяснения на 14 езика.")],
-  "s_title": "Stiege: помага ти да се подготвиш за изпита ÖSD A1–C1",
-  "s_desc": "Упражнявай четене, слушане, писане и говорене във формата на изпита ÖSD, от A1 до C1. С дневен план до датата на изпита и AI оценка.",
-  "s_h1": "Стъпало по стъпало до изпита ÖSD.",
-  "s_lead": "Същата структура, същите видове задачи и същото време като на изпита ÖSD. Текстовете са нови, форматът е същият.",
-  "s_name": "Защо „Stiege“?",
-  "s_name_txt": "Във Виена стълбището се казва „Stiege“. Както по стълбите, стигаш до целта стъпало по стъпало: взетия изпит.",
-  "s_feat_h2": "Какво може Stiege",
-  "s_feat": [("Всички четири части", "Четене, слушане, писане и говорене за нивата A1, A2, B1, B2 и C1."),
-             ("Като на изпита", "Видове задачи, ред и време според официалните модел-тестове. Ако искаш, с таймер като на изпита."),
-             ("Дневен план до датата", "Въвеждаш датата на изпита и Stiege планира всеки ден. Пропуснатото се разпределя напред без наказание."),
-             ("Оценка на писането и говоренето", "AI оценява текстовете ти по критериите на изпита и показва какво липсва."),
-             ("Структура, не наизустяване", "Учиш как е построен текстът и го пълниш със свои изречения."),
-             ("Австрийски теми", "Стандартен немски, какъвто се иска на изпита, с думи и теми от Австрия.")],
-  "s_free_h2": "Пробвай безплатно",
-  "s_free_txt": "Без абонамент можете да пробвате всяко ниво: по една задача от всяка изпитна част, на A1 и първия пробен изпит, плюс една AI оценка за писане и една за говорене. След това: 7,99 € на месец, 21,99 € за 3 месеца или 69,99 € за година. Без реклами.",
-  "s_note": "Stiege е независимо приложение за упражнения и не е свързано с Österreichisches Sprachdiplom Deutsch (ÖSD). Всички текстове и записи са наши.",
   "imp_title": "Impressum",
   "imp_body": "<p><b>Uplift in Life</b><br>Stolberggasse 31–33/1/14<br>1050 Виена, Австрия<br><a href=\"mailto:support@upliftinlife.com\">support@upliftinlife.com</a></p><p>Пълните данни на фирмата (фирмен регистър, ДДС номер) ще бъдат добавени след регистрацията ѝ през януари 2027.</p>",
   "privacy": "Поверителност",
@@ -154,8 +107,42 @@ LEGAL_T = {
  "tr": {"terms": "Kullanım Koşulları", "privacy": "Gizlilik Politikası", "updated": "Son güncelleme"},
  "sr": {"terms": "Uslovi korišćenja", "privacy": "Politika privatnosti", "updated": "Poslednja izmena"},
 }
+# label (and button) for the stages "pre" and "live"; "soon" is T[lang]["soon"]
+STAGE_T = {
+ "de": ("Jetzt bei Google Play vorregistrieren", "Jetzt bei Google Play"),
+ "en": ("Pre-register on Google Play", "Get it on Google Play"),
+ "bg": ("Регистрирайте се предварително в Google Play", "Изтеглете от Google Play"),
+ "es": ("Regístrese previamente en Google Play", "Disponible en Google Play"),
+ "fr": ("Préinscrivez-vous sur Google Play", "Disponible sur Google Play"),
+ "it": ("Si preregistri su Google Play", "Disponibile su Google Play"),
+ "pl": ("Rejestracja wstępna w Google Play", "Pobierz z Google Play"),
+ "nl": ("Registreer u vooraf in Google Play", "Ontdek het op Google Play"),
+ "ro": ("Preînregistrați-vă pe Google Play", "Disponibil pe Google Play"),
+ "el": ("Προεγγραφή στο Google Play", "Διαθέσιμο στο Google Play"),
+ "ru": ("Предварительная регистрация в Google Play", "Доступно в Google Play"),
+ "uk": ("Попередня реєстрація в Google Play", "Завантажте з Google Play"),
+ "tr": ("Google Play’de ön kayıt yaptırın", "Google Play’den indirin"),
+ "sr": ("Registrujte se unapred na Google Play", "Preuzmite na Google Play"),
+}
+# page "not found": title, text, button
+NOT_FOUND = {
+ "de": ("Diese Seite gibt es nicht", "Vielleicht hat sich die Adresse geändert. Auf der Startseite finden Sie alles Weitere.", "Zur Startseite"),
+ "en": ("This page does not exist", "The address may have changed. You will find everything on the home page.", "Go to the home page"),
+ "bg": ("Тази страница не съществува", "Възможно е адресът да е променен. Всичко останало ще намерите на началната страница.", "Към началната страница"),
+ "es": ("Esta página no existe", "Es posible que la dirección haya cambiado. En la página de inicio encontrará todo lo demás.", "Ir a la página de inicio"),
+ "fr": ("Cette page n’existe pas", "L’adresse a peut-être changé. Vous trouverez tout le reste sur la page d’accueil.", "Aller à la page d’accueil"),
+ "it": ("Questa pagina non esiste", "Forse l’indirizzo è cambiato. Nella pagina iniziale trova tutto il resto.", "Vai alla pagina iniziale"),
+ "pl": ("Ta strona nie istnieje", "Możliwe, że adres się zmienił. Wszystko inne można znaleźć na stronie głównej.", "Do strony głównej"),
+ "nl": ("Deze pagina bestaat niet", "Misschien is het adres gewijzigd. Op de startpagina vindt u al het andere.", "Naar de startpagina"),
+ "ro": ("Această pagină nu există", "Este posibil ca adresa să se fi schimbat. Pe pagina de start găsiți tot restul.", "La pagina de start"),
+ "el": ("Αυτή η σελίδα δεν υπάρχει", "Ίσως η διεύθυνση έχει αλλάξει. Στην αρχική σελίδα θα βρείτε όλα τα υπόλοιπα.", "Στην αρχική σελίδα"),
+ "ru": ("Такой страницы нет", "Возможно, адрес изменился. Всё остальное Вы найдёте на главной странице.", "На главную страницу"),
+ "uk": ("Такої сторінки немає", "Можливо, адреса змінилася. Усе інше Ви знайдете на головній сторінці.", "На головну сторінку"),
+ "tr": ("Bu sayfa bulunamadı", "Adres değişmiş olabilir. Diğer her şeyi ana sayfada bulabilirsiniz.", "Ana sayfaya git"),
+ "sr": ("Ova stranica ne postoji", "Možda je adresa promenjena. Sve ostalo ćete naći na početnoj strani.", "Na početnu stranu"),
+}
 LEGAL_LANGS = [l for l in LANGS if l in LEGAL]
-for _l, _o in FORMAL.items(): T[_l].update(_o)
+for _l, _o in STIEGE.items(): T[_l].update(_o)
 for _l, _o in SERVICES.items(): T[_l].update(_o)
 
 CSS = """:root{--bg:#fff;--paper:#f4f7f7;--ink:#1f2a2e;--mut:#55636a;--line:#e1e8e8;--brand:#036462;--ac:#036462;--sun:#ff6b4a;--tint:#e6f1f0;
@@ -171,7 +158,7 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;pa
 .brand{display:block;flex:none;line-height:0}
 .brand img{height:44px;width:auto}
 @media (max-width:480px){.brand img{height:34px}}
-@media (max-width:380px){.brand img{height:30px}}
+@media (max-width:380px){.brand img{height:26px}details.lang summary{padding:6px 10px;font-size:14px}}
 .flogo{display:flex;align-items:center;gap:12px}
 .flogo img{height:28px;width:auto}
 details.lang{position:relative}
@@ -185,7 +172,7 @@ details.lang a:hover{background:var(--tint)}
 body:not(.stiege) .eyebrow::before{content:"";display:inline-block;width:22px;height:3px;border-radius:2px;background:var(--sun);vertical-align:middle;margin:-2px 10px 0 0}
 h1{font-size:clamp(34px,6vw,58px);line-height:1.05;font-weight:900;letter-spacing:-.02em;margin:10px 0 16px;text-wrap:balance}
 h2{font-size:clamp(24px,3.4vw,32px);line-height:1.2;margin:0 0 20px;text-wrap:balance}
-h3{margin:0 0 6px;font-size:19px}
+h3{margin:0 0 6px;font-size:19px}h1,h2,h3{overflow-wrap:break-word}.shero>div{min-width:0}
 .lead{font-size:clamp(18px,2.2vw,21px);color:var(--mut);max-width:40em;margin:0}
 section{padding-block:40px}
 .hero{padding-top:24px}
@@ -219,19 +206,32 @@ footer a{color:var(--mut)}
 .cta p{margin:0;font-weight:600}
 .cta .btn{margin-top:0;align-self:center}
 #services{scroll-margin-top:16px}
+.shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 calc(-1*max(18px,env(safe-area-inset-left,0px)));padding:4px max(18px,env(safe-area-inset-left,0px)) 14px;list-style:none}
+.shots li{flex:none;width:min(66vw,250px);scroll-snap-align:center}
+.shots a{display:block;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.shots img{width:100%;height:auto}
+
+:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 10px;padding:0;list-style:none;max-width:640px}
+.prices li{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 10px;text-align:center;font-size:15px;color:var(--mut)}
+.prices b{display:block;font-size:clamp(20px,5vw,26px);color:var(--ink);white-space:nowrap}
+@media (max-width:380px){h1{font-size:30px}.prices{gap:6px}.prices li{padding:12px 4px;font-size:13px}.prices b{font-size:18px}}
+.small{font-size:15px;color:var(--mut)}
+.shero .btn{margin-top:20px}
+.stiege .note+.note{border-top:0;padding-top:0}
 """
 
 def esc(s): return html.escape(s, quote=True)
 
-def tx(s): return esc(s).replace("A1–C1", '<span style="white-space:nowrap">A1–C1</span>')
+def tx(s): return re.sub(r"A1–C1|ÖSD-(?:Prüfung|examen)", r'<span style="white-space:nowrap">\g<0></span>', esc(s))
 
-def page(lang, path, title, desc, body, langs_only=None):
+def page(lang, path, title, desc, body, langs_only=None, extra=""):
     """path: '' for home, 'stiege/', 'impressum/'; langs_only: the languages this page exists in"""
     t = T[lang]
     LANGS_HERE = langs_only or LANGS
     depth = (PREFIX[lang] + path).count("/")
     up = "../" * depth
-    alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{DOMAIN}/{PREFIX[l]}{path}">' for l in LANGS_HERE)
+    alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{DOMAIN}/{PREFIX[l]}{path}">' for l in LANGS_HERE) + f'<link rel="alternate" hreflang="x-default" href="{DOMAIN}/{PREFIX["en"]}{path}">'
     langs = "".join(f'<a href="{up}{PREFIX[l]}{path}" lang="{l}" hreflang="{l}"{" aria-current=\"page\"" if l == lang else ""}>{LANG_NAME[l]}</a>' for l in ORDER if l in LANGS_HERE)
     is_stiege = path.startswith("stiege")
     icons = f'<link rel="icon" href="{up}img/stiege-192.png">' if is_stiege else f'<link rel="icon" href="{up}favicon.svg" type="image/svg+xml"><link rel="icon" href="{up}img/uil-32.png" sizes="32x32"><link rel="apple-touch-icon" href="{up}img/uil-180.png">'
@@ -245,8 +245,15 @@ def page(lang, path, title, desc, body, langs_only=None):
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{DOMAIN}/{PREFIX[lang]}{path}">
 {alts}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Uplift in Life">
+<meta property="og:url" content="{DOMAIN}/{PREFIX[lang]}{path}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
+<meta property="og:image" content="{DOMAIN}/img/share-{'stiege' if is_stiege else 'uil'}.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="{"#24508f" if is_stiege else "#036462"}">
 {icons}
 <link rel="stylesheet" href="{up}style.css">
@@ -255,11 +262,15 @@ def page(lang, path, title, desc, body, langs_only=None):
 <div class="w">
 <header><a class="brand" href="{up}{PREFIX[lang]}">{logo}</a><details class="lang"><summary>🌐 {LANG_NAME[lang]} ▾</summary><div>{langs}</div></details></header>
 {body}
-<footer><div class="flogo"><picture><source srcset="{up}img/uil-symbol-dark.svg" media="(prefers-color-scheme:dark)"><img src="{up}img/uil-symbol.svg" alt="" width="29" height="28"></picture><span>© 2026 Uplift in Life · Wien</span></div><div><a href="{up}{PREFIX[lang]}">{t['home']}</a> · <a href="{up}{PREFIX[lang]}stiege/">Stiege</a> · <a href="https://macrolia.app/">Macrolia</a> · <a href="{up}{PREFIX[lang]}#services">{t['svc_nav']}</a> · <a href="{up}{PREFIX[lang]}impressum/">{t['imprint']}</a></div></footer>
+<footer><div class="flogo"><picture><source srcset="{up}img/uil-symbol-dark.svg" media="(prefers-color-scheme:dark)"><img src="{up}img/uil-symbol.svg" alt="" width="29" height="28"></picture><span>© 2026 Uplift in Life · {CITY[lang]}</span></div><div><a href="{up}{PREFIX[lang]}">{t['home']}</a> · <a href="{up}{PREFIX[lang]}stiege/">Stiege</a> · <a href="{macrolia_url(lang)}">Macrolia</a> · <a href="{up}{PREFIX[lang]}#services">{t['svc_nav']}</a> · <a href="{up}{PREFIX[lang]}impressum/">{t['imprint']}</a></div></footer>
 </div>
-</body>
+{extra}</body>
 </html>
 """
+
+def macrolia_url(lang): return f"https://macrolia.app/{'' if lang == 'en' else lang + '/'}"
+
+def stage_label(app, lang): return {"soon": T[lang]["soon"], "pre": STAGE_T[lang][0], "live": STAGE_T[lang][1]}[STAGE[app]]
 
 _SV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
 ICONS = [  # website, booking, social media, custom software
@@ -275,8 +286,8 @@ def home(lang):
     svcs = "".join(f"<div>{ICONS[i]}<span><h3>{esc(a)}</h3><p>{esc(b)}</p></span></div>" for i, (a, b) in enumerate(t["svc"]))
     body = f"""<section class="hero"><div class="eyebrow">{esc(t['home_eyebrow'])}</div><h1>{esc(t['home_h1'])}</h1><p class="lead">{esc(t['home_lead'])}</p></section>
 <section><h2>{esc(t['apps_h2'])}</h2><div class="apps">
-<div class="card"><div class="top"><img src="{up}img/stiege-256.webp" alt="" width="64" height="64"><div><h3>Stiege</h3><p class="tag">{tx(t['stiege_tag'])}</p></div></div><span class="pill">{esc(t['soon'])}</span><p>{esc(t['stiege_txt'])}</p><a class="btn" href="stiege/">{esc(t['more'])}</a></div>
-<div class="card"><div class="top"><img src="{up}img/macrolia-192.png" alt="" width="64" height="64"><div><h3>Macrolia</h3><p class="tag">{esc(t['macrolia_tag'])}</p></div></div><span class="pill">{esc(t['soon'])}</span><p>{esc(t['macrolia_txt'])}</p><a class="btn" href="https://macrolia.app/{'' if lang=='en' else lang+'/'}">{esc(t['more'])}</a></div>
+<div class="card"><div class="top"><img src="{up}img/stiege-256.webp" alt="" width="64" height="64"><div><h3>Stiege</h3><p class="tag">{tx(t['stiege_tag'])}</p></div></div><span class="pill">{esc(stage_label('stiege', lang))}</span><p>{esc(t['stiege_txt'])}</p><a class="btn" href="stiege/">{esc(t['more'])}</a></div>
+<div class="card"><div class="top"><img src="{up}img/macrolia-192.png" alt="" width="64" height="64"><div><h3>Macrolia</h3><p class="tag">{esc(t['macrolia_tag'])}</p></div></div><span class="pill">{esc(stage_label('macrolia', lang))}</span><p>{esc(t['macrolia_txt'])}</p><a class="btn" href="{macrolia_url(lang)}">{esc(t['more'])}</a></div>
 </div></section>
 <section><h2>{esc(t['values_h2'])}</h2><div class="grid3">{vals}</div></section>
 <section id="services"><div class="eyebrow">{esc(t['svc_eyebrow'])}</div><h2 style="margin-top:8px">{esc(t['svc_h2'])}</h2><p class="lead">{esc(t['svc_lead'])}</p>
@@ -284,15 +295,61 @@ def home(lang):
 <div class="cta"><p>{esc(t['svc_cta'])}</p><a class="btn" href="mailto:support@upliftinlife.com">{esc(t['svc_btn'])}</a></div></section>"""
     return page(lang, "", t["home_title"], t["home_desc"], body)
 
+# A partner's QR code or the flyer may open this page with ?code=IVAN24 and/or ?utm_source=flyer. Both go on to the Google
+# Play link and to the other languages of the page. The app reads only "code" (InstallReferral.kt); it is the partner's
+# code, so nothing else may ever be sent under that name. Nothing is stored: no cookies.
+PASS_ON = """<script>
+(function(){var q=new URLSearchParams(location.search),r=[],p=[],s=(q.get("utm_source")||"").replace(/[^\\w-]/g,"").slice(0,40),c=(q.get("code")||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,16);
+if(s){r.push("utm_source="+s);p.push("utm_source="+s)}
+if(c.length>2){r.push("code="+c);p.push("code="+c)}
+if(!p.length)return;
+document.querySelectorAll("a.play").forEach(function(a){a.href+="&referrer="+encodeURIComponent(r.join("&"))});
+document.querySelectorAll("details.lang a").forEach(function(a){a.href+="?"+p.join("&")});})();
+</script>
+"""
+
+def play_button(lang):
+    if STAGE["stiege"] == "soon": return ""
+    return f'<a class="btn play" href="{esc(STIEGE_PLAY)}">{esc(stage_label("stiege", lang))}</a>'
+
 def stiege(lang):
     t = T[lang]; up = "../" * (PREFIX[lang] + "stiege/").count("/")
     feats = "".join(f"<div><h3>{esc(a)}</h3><p>{esc(b)}</p></div>" for a, b in t["s_feat"])
-    body = f"""<section class="hero shero"><img src="{up}img/stiege-256.webp" alt="Stiege" width="160" height="160"><div><div class="eyebrow">{esc(t['soon'])}</div><h1>{esc(t['s_h1'])}</h1><p class="lead">{esc(t['s_lead'])}</p></div></section>
+    shots = "".join(f'<li><a href="{up}img/stiege/{lang}/{i}.webp"><img src="{up}img/stiege/{lang}/{i}.webp" alt="{esc(c)}" width="720" height="1280" loading="lazy"></a></li>' for i, c in enumerate(t["s_shots"], 1))
+    prices = "".join(f"<li><b>{esc(a)}</b>{esc(b)}</li>" for a, b in t["s_prices"])
+    eyebrow = f"""<div class="eyebrow">{esc(t['soon'])}</div>""" if STAGE["stiege"] == "soon" else ""
+    btn = play_button(lang)
+    body = f"""<section class="hero shero"><img src="{up}img/stiege-256.webp" alt="Stiege" width="160" height="160"><div>{eyebrow}<h1>{tx(t['s_h1'])}</h1><p class="lead">{tx(t['s_lead'])}</p>{btn}</div></section>
+<section><h2>{esc(t['s_shots_h2'])}</h2><ul class="shots">{shots}</ul></section>
 <section><h2>{esc(t['s_feat_h2'])}</h2><div class="grid3">{feats}</div></section>
+<section><h2>{esc(t['s_free_h2'])}</h2><p>{esc(t['s_free_txt'])}</p><p>{esc(t['s_sub_txt'])}</p><ul class="prices">{prices}</ul><p class="small">{esc(t['s_price_note'])}</p>{btn}</section>
 <section><div class="box"><h2>{esc(t['s_name'])}</h2><p>{esc(t['s_name_txt'])}</p></div></section>
-<section><h2>{esc(t['s_free_h2'])}</h2><p>{esc(t['s_free_txt'])}</p></section>
-<section><p class="note">{esc(t['s_note'])}</p><p class="note">{legal_links(lang, up)}</p></section>"""
-    return page(lang, "stiege/", t["s_title"], t["s_desc"], body)
+<section><p class="note">{esc(t['s_note'])}</p><p class="note">{esc(t['s_contact'])} <a href="mailto:support@upliftinlife.com">support@upliftinlife.com</a><br>{legal_links(lang, up)}</p></section>"""
+    return page(lang, "stiege/", t["s_title"], t["s_desc"], body, extra=PASS_ON)
+
+def flyer():
+    """/stiege/flyer/ is printed as a QR code on the German flyer, so this address must work forever."""
+    to = "../?utm_source=flyer"
+    return f"""<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stiege</title>
+<meta name="robots" content="noindex"><link rel="canonical" href="{DOMAIN}/stiege/"><meta http-equiv="refresh" content="0;url={to}"></head>
+<body><p><a href="{to}">Stiege</a></p></body></html>
+"""
+
+def not_found():
+    """GitHub Pages shows 404.html for every wrong address; the language is the first part of that address, else German."""
+    a, b, c = NOT_FOUND["de"]
+    body = f"""<section class="hero"><h1 id="nf1">{esc(a)}</h1><p class="lead" id="nf2">{esc(b)}</p><p><a class="btn" id="nf3" href="/">{esc(c)}</a></p></section>"""
+    data = json.dumps({l: v for l, v in NOT_FOUND.items() if l != "de"}, ensure_ascii=False)
+    script = f"""<script>
+(function(){{var l=location.pathname.split("/")[1],t={data}[l];if(!t)return;document.documentElement.lang=l;document.title=t[0];
+["nf1","nf2","nf3"].forEach(function(id,i){{document.getElementById(id).textContent=t[i]}});document.getElementById("nf3").href="/"+l+"/"}})();
+</script>
+"""
+    s = page("de", "", a, a, body, extra=script)
+    s = re.sub(r'<details class="lang">.*?</details>|<div><a href="[^"]*">Startseite.*?</div>', "", s, flags=re.S)  # these are only in German
+    s = re.sub(r'<link rel="(?:canonical|alternate)"[^>]*>\n?', "", s).replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex">', 1)
+    return re.sub(r'(href|src|srcset)="(?![/#]|https?:|mailto:)', r'\1="/', s)  # shown at any depth, so from the root
 
 def legal_links(lang, up):
     ll = lang if lang in LEGAL_LANGS else "en"
@@ -339,6 +396,8 @@ if __name__ == "__main__":
     for l in LEGAL_LANGS:
         for k in ("terms", "privacy"):
             write(PREFIX[l] + f"stiege/{k}/index.html", legal(l, k))
+    write("stiege/flyer/index.html", flyer())
+    write("404.html", not_found())
     write("style.css", CSS)
     write("CNAME", "upliftinlife.com\n")  # img/uil-*.svg|png and favicon.svg are brand files, not generated here
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
