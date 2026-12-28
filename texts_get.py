@@ -152,6 +152,203 @@ STIEGE_GET = {
     "AI ocena pisanja i govora (30 mesečno), sa napomenama o Vašem tekstu i odgovoru"]),
 }
 
-# From the Macrolia project, still to come: {"bg": [("С абонамент", ["…", "…"])], …}. Until then the arrow on its card shows
-# the approved sentence (macrolia_txt) alone.
-MACROLIA_GET = {}
+# From the Macrolia project (28.12.2026, all 14 languages); only the capital polite forms (Вам, Vam) are ours. Macrolia has
+# no free version, so its two groups have their own names.
+MACROLIA_GET = {
+ "bg": [
+  ("Без абонамент", [
+    "Разглеждате цялото приложение. В първите дни, докато минавате кратките уроци „Първи стъпки“, можете да въвеждате и запазвате данни."]),
+  ("С абонамент · първите 7 дни безплатно за нови абонати", [
+    "Дневен калкулатор: калории, протеин, въглехидрати, мазнини и сол за деня с един поглед.",
+    "Стойностите от етикета на Вашия продукт: преписвате ги или снимате етикета и AI ги попълва.",
+    "Ресторант и кафе: ястие от списъка, калории от менюто или снимка на чинията, по която AI преценява калориите приблизително.",
+    "Готови рецепти с изчислени калории и макроси, и Ваша домашна готварска книга за собствените Ви рецепти.",
+    "Порцията Ви от цялото сготвено ястие: по тегло (без съда), на равни парчета, в процент или цялото.",
+    "План за утре: планирате менюто си предварително.",
+    "Калориите от спорт и движение: автоматично от часовника или телефона през Health Connect или ръчно.",
+    "Графика на теглото, снимки на напредъка и отчети в PDF и Excel.",
+    "Желано тегло и безопасно темпо към него. Щом го стигнете, приложението минава автоматично на „Задържане“."]),
+ ],
+ "de": [
+  ("Ohne Abo", [
+    "Sie können die ganze App ansehen. In den ersten Tagen, während Sie die kurzen Lektionen „Erste Schritte“ durchgehen, können Sie Daten eingeben und speichern."]),
+  ("Mit Abo · die ersten 7 Tage gratis für neue Abonnentinnen und Abonnenten", [
+    "Tagesrechner: Kalorien, Eiweiß, Kohlenhydrate, Fett und Salz des Tages auf einen Blick.",
+    "Die Werte vom Etikett Ihres Produkts: Sie tippen sie ab oder fotografieren das Etikett, und die KI trägt sie ein.",
+    "Restaurant und Café: ein Gericht aus der Liste, die Kalorien von der Speisekarte oder ein Foto vom Teller, anhand dessen die KI die Kalorien ungefähr schätzt.",
+    "Fertige Rezepte mit berechneten Kalorien und Makros und Ihr eigenes Kochbuch für Ihre eigenen Rezepte.",
+    "Ihre Portion vom ganzen gekochten Gericht: nach Gewicht (ohne Topf), in gleichen Stücken, in Prozent oder das ganze Gericht.",
+    "Plan für morgen: Sie planen Ihr Menü im Voraus.",
+    "Kalorien aus Sport und Bewegung: automatisch von Uhr oder Handy über Health Connect oder von Hand.",
+    "Gewichtsgrafik, Fortschrittsfotos und Berichte als PDF und Excel.",
+    "Wunschgewicht und ein sicheres Tempo dorthin. Sobald Sie es erreichen, wechselt die App automatisch zu „Gewicht halten“."]),
+ ],
+ "en": [
+  ("Without a subscription", [
+    "You can explore the whole app. In the first days, while you go through the short “First steps” lessons, you can enter and save your data."]),
+  ("With a subscription · first 7 days free for new subscribers", [
+    "Daily calculator: the day's calories, protein, carbs, fat and salt at a glance.",
+    "The values from your product's label: you type them in or take a photo of the label and AI fills them in.",
+    "Restaurants and cafés: a dish from the list, calories from the menu, or a photo of your plate from which AI estimates the calories roughly.",
+    "Ready-made recipes with calculated calories and macros, and your own cookbook for your own recipes.",
+    "Your portion of the whole cooked dish: by weight (without the pot), in equal pieces, as a percentage or the whole dish.",
+    "Plan for tomorrow: you plan your menu in advance.",
+    "Calories from sport and activity: automatically from your watch or phone through Health Connect, or by hand.",
+    "A weight chart, progress photos and reports as PDF and Excel.",
+    "Your desired weight and a safe pace towards it. Once you reach it, the app switches to “Maintenance” automatically."]),
+ ],
+ "es": [
+  ("Sin suscripción", [
+    "Puede explorar toda la app. Los primeros días, mientras sigue las breves lecciones «Primeros pasos», puede introducir y guardar sus datos."]),
+  ("Con suscripción · los primeros 7 días gratis para nuevos suscriptores", [
+    "Calculadora diaria: las calorías, proteínas, hidratos, grasas y sal del día de un vistazo.",
+    "Los valores de la etiqueta de su producto: los copia o hace una foto de la etiqueta y la IA los rellena.",
+    "Restaurantes y cafeterías: un plato de la lista, las calorías de la carta o una foto del plato con la que la IA estima las calorías de forma aproximada.",
+    "Recetas listas con calorías y macros calculados, y su propio recetario para sus recetas.",
+    "Su ración del plato cocinado entero: por peso (sin la olla), en trozos iguales, en porcentaje o el plato entero.",
+    "Plan para mañana: planifica su menú con antelación.",
+    "Calorías del deporte y el movimiento: automáticamente desde el reloj o el móvil con Health Connect, o a mano.",
+    "Gráfico del peso, fotos de progreso e informes en PDF y Excel.",
+    "El peso que desea y un ritmo seguro para llegar a él. Cuando lo alcance, la app pasa automáticamente a «Mantenimiento»."]),
+ ],
+ "fr": [
+  ("Sans abonnement", [
+    "Vous pouvez découvrir toute l’appli. Les premiers jours, pendant que vous suivez les courtes leçons « Premiers pas », vous pouvez saisir et enregistrer vos données."]),
+  ("Avec abonnement · 7 premiers jours gratuits pour les nouveaux abonnés", [
+    "Calculateur du jour : calories, protéines, glucides, lipides et sel de la journée en un coup d’œil.",
+    "Les valeurs de l’étiquette de votre produit : vous les recopiez ou photographiez l’étiquette, et l’IA les saisit pour vous.",
+    "Restaurant et café : un plat de la liste, les calories de la carte ou une photo de l’assiette, à partir de laquelle l’IA estime approximativement les calories.",
+    "Des recettes toutes prêtes avec calories et macros calculés, et votre propre carnet de recettes.",
+    "Votre portion du plat cuisiné entier : au poids (sans la casserole), en parts égales, en pourcentage ou le plat entier.",
+    "Plan pour demain : vous planifiez votre menu à l’avance.",
+    "Calories du sport et de l’activité : automatiquement depuis la montre ou le téléphone via Health Connect, ou à la main.",
+    "Courbe de poids, photos de progression et rapports en PDF et Excel.",
+    "Le poids souhaité et un rythme sûr pour y arriver. Une fois ce poids atteint, l’appli passe automatiquement en mode « Maintien »."]),
+ ],
+ "it": [
+  ("Senza abbonamento", [
+    "Può esplorare tutta l’app. Nei primi giorni, mentre segue le brevi lezioni «Primi passi», può inserire e salvare i Suoi dati."]),
+  ("Con abbonamento · primi 7 giorni gratis per i nuovi abbonati", [
+    "Calcolatore giornaliero: calorie, proteine, carboidrati, grassi e sale della giornata a colpo d’occhio.",
+    "I valori dell’etichetta del Suo prodotto: li trascrive o fotografa l’etichetta e l’IA li inserisce.",
+    "Ristorante e bar: un piatto dall’elenco, le calorie dal menù o una foto del piatto da cui l’IA stima le calorie in modo approssimativo.",
+    "Ricette pronte con calorie e macro calcolati, e il Suo ricettario personale per le Sue ricette.",
+    "La Sua porzione dell’intero piatto cucinato: a peso (senza pentola), in pezzi uguali, in percentuale o tutto il piatto.",
+    "Piano per domani: pianifica il Suo menù in anticipo.",
+    "Calorie da sport e movimento: in automatico da orologio o telefono tramite Health Connect, oppure a mano.",
+    "Grafico del peso, foto dei progressi e report in PDF ed Excel.",
+    "Il peso desiderato e un ritmo sicuro per raggiungerlo. Una volta raggiunto, l’app passa automaticamente a «Mantenimento»."]),
+ ],
+ "pl": [
+  ("Bez subskrypcji", [
+    "Można obejrzeć całą aplikację. W pierwszych dniach, podczas krótkich lekcji „Pierwsze kroki”, można też wpisywać i zapisywać dane."]),
+  ("Z subskrypcją · pierwsze 7 dni za darmo dla nowych subskrybentów", [
+    "Dzienny kalkulator: kalorie, białko, węglowodany, tłuszcze i sól z całego dnia na pierwszy rzut oka.",
+    "Wartości z etykiety produktu: wystarczy je przepisać albo zrobić zdjęcie etykiety, a AI je uzupełni.",
+    "Restauracja i kawiarnia: danie z listy, kalorie z menu albo zdjęcie talerza, na podstawie którego AI w przybliżeniu szacuje kalorie.",
+    "Gotowe przepisy z obliczonymi kaloriami i makroskładnikami oraz własna książka kucharska na własne przepisy.",
+    "Porcja z całego ugotowanego dania: według wagi (bez garnka), w równych kawałkach, w procentach albo całe danie.",
+    "Plan na jutro: menu planuje się z wyprzedzeniem.",
+    "Kalorie ze sportu i ruchu: automatycznie z zegarka lub telefonu przez Health Connect albo ręcznie.",
+    "Wykres wagi, zdjęcia postępów oraz raporty w PDF i Excelu.",
+    "Docelowa waga i bezpieczne tempo dojścia do niej. Po jej osiągnięciu aplikacja automatycznie przechodzi na „Utrzymanie wagi”."]),
+ ],
+ "nl": [
+  ("Zonder abonnement", [
+    "U kunt de hele app bekijken. In de eerste dagen, terwijl u de korte lessen ‘Eerste stappen’ volgt, kunt u gegevens invoeren en opslaan."]),
+  ("Met abonnement · eerste 7 dagen gratis voor nieuwe abonnees", [
+    "Dagcalculator: de calorieën, eiwitten, koolhydraten, vetten en het zout van de dag in één oogopslag.",
+    "De waarden van het etiket van uw product: u neemt ze over of maakt een foto van het etiket en AI vult ze in.",
+    "Restaurant en café: een gerecht uit de lijst, de calorieën van de menukaart of een foto van uw bord waaruit AI de calorieën bij benadering schat.",
+    "Kant-en-klare recepten met berekende calorieën en macro’s, en uw eigen kookboek voor uw eigen recepten.",
+    "Uw portie van het hele gekookte gerecht: op gewicht (zonder pan), in gelijke stukken, in procenten of het hele gerecht.",
+    "Plan voor morgen: u plant uw menu vooruit.",
+    "Calorieën van sport en beweging: automatisch van uw horloge of telefoon via Health Connect, of met de hand.",
+    "Een gewichtsgrafiek, voortgangsfoto’s en rapporten als pdf en Excel.",
+    "Uw streefgewicht en een veilig tempo ernaartoe. Zodra u het bereikt, schakelt de app automatisch over naar ‘Gewicht behouden’."]),
+ ],
+ "ro": [
+  ("Fără abonament", [
+    "Puteți explora întreaga aplicație. În primele zile, cât parcurgeți scurtele lecții „Primii pași”, puteți introduce și salva date."]),
+  ("Cu abonament · primele 7 zile gratuite pentru abonații noi", [
+    "Calculator zilnic: caloriile, proteinele, carbohidrații, grăsimile și sarea zilei dintr-o privire.",
+    "Valorile de pe eticheta produsului dumneavoastră: le copiați sau fotografiați eticheta, iar AI le completează.",
+    "Restaurant și cafenea: un fel de mâncare din listă, caloriile din meniu sau o fotografie a farfuriei, pe baza căreia AI estimează aproximativ caloriile.",
+    "Rețete gata făcute, cu calorii și macronutrienți calculați, și propria dumneavoastră carte de bucate pentru rețetele proprii.",
+    "Porția dumneavoastră din toată mâncarea gătită: după greutate (fără vas), în bucăți egale, în procente sau toată mâncarea.",
+    "Planul pentru mâine: vă planificați meniul din timp.",
+    "Caloriile din sport și mișcare: automat de pe ceas sau telefon prin Health Connect, sau manual.",
+    "Graficul greutății, fotografii ale progresului și rapoarte în PDF și Excel.",
+    "Greutatea dorită și un ritm sigur până la ea. Când o atingeți, aplicația trece automat la „Menținere”."]),
+ ],
+ "el": [
+  ("Χωρίς συνδρομή", [
+    "Μπορείτε να εξερευνήσετε όλη την εφαρμογή. Τις πρώτες μέρες, όσο κάνετε τα σύντομα μαθήματα «Πρώτα βήματα», μπορείτε να καταχωρίζετε και να αποθηκεύετε δεδομένα."]),
+  ("Με συνδρομή · οι πρώτες 7 ημέρες δωρεάν για νέους συνδρομητές", [
+    "Ημερήσιος υπολογιστής: θερμίδες, πρωτεΐνες, υδατάνθρακες, λιπαρά και αλάτι της ημέρας με μια ματιά.",
+    "Οι τιμές από την ετικέτα του προϊόντος σας: τις αντιγράφετε ή φωτογραφίζετε την ετικέτα και το AI τις συμπληρώνει.",
+    "Εστιατόριο και καφέ: φαγητό από τη λίστα, θερμίδες από το μενού ή φωτογραφία του πιάτου, από την οποία το AI εκτιμά κατά προσέγγιση τις θερμίδες.",
+    "Έτοιμες συνταγές με υπολογισμένες θερμίδες και μακροθρεπτικά, και το δικό σας βιβλίο μαγειρικής για τις δικές σας συνταγές.",
+    "Η μερίδα σας από ολόκληρο το μαγειρεμένο φαγητό: κατά βάρος (χωρίς το σκεύος), σε ίσα κομμάτια, σε ποσοστό ή ολόκληρο.",
+    "Πλάνο για αύριο: οργανώνετε το μενού σας από πριν.",
+    "Θερμίδες από άθληση και κίνηση: αυτόματα από το ρολόι ή το κινητό μέσω Health Connect ή χειροκίνητα.",
+    "Γράφημα βάρους, φωτογραφίες προόδου και αναφορές σε PDF και Excel.",
+    "Το βάρος που θέλετε και ασφαλής ρυθμός προς αυτό. Μόλις το φτάσετε, η εφαρμογή περνά αυτόματα στη λειτουργία «Διατήρηση»."]),
+ ],
+ "ru": [
+  ("Без подписки", [
+    "Можно посмотреть всё приложение. В первые дни, пока Вы проходите короткие уроки «Первые шаги», можно вводить и сохранять данные."]),
+  ("С подпиской · первые 7 дней бесплатно для новых подписчиков", [
+    "Дневной калькулятор: калории, белки, углеводы, жиры и соль за день – наглядно, на одном экране.",
+    "Значения с этикетки Вашего продукта: Вы переписываете их или фотографируете этикетку, и ИИ заполняет поля.",
+    "Ресторан и кафе: блюдо из списка, калории из меню или фото тарелки, по которому ИИ приблизительно оценивает калории.",
+    "Готовые рецепты с рассчитанными калориями и макросами и Ваша собственная кулинарная книга для своих рецептов.",
+    "Ваша порция из всего приготовленного блюда: по весу (без посуды), равными кусками, в процентах или целиком.",
+    "План на завтра: Вы планируете меню заранее.",
+    "Калории от спорта и движения: автоматически с часов или телефона через Health Connect или вручную.",
+    "График веса, фото прогресса и отчёты в PDF и Excel.",
+    "Желаемый вес и безопасный темп его достижения. Когда Вы его достигнете, приложение автоматически перейдёт в режим «Поддержание»."]),
+ ],
+ "uk": [
+  ("Без підписки", [
+    "Можна переглянути весь застосунок. У перші дні, поки Ви проходите короткі уроки «Перші кроки», можна вводити й зберігати дані."]),
+  ("З підпискою · перші 7 днів безкоштовно для нових підписників", [
+    "Денний калькулятор: калорії, білки, вуглеводи, жири й сіль за день – наочно, на одному екрані.",
+    "Значення з етикетки Вашого продукту: Ви переписуєте їх або фотографуєте етикетку, і ШІ заповнює поля.",
+    "Ресторан і кафе: страва зі списку, калорії з меню або фото тарілки, за яким ШІ приблизно оцінює калорії.",
+    "Готові рецепти з розрахованими калоріями й макросами та Ваша власна кулінарна книга для своїх рецептів.",
+    "Ваша порція з усієї приготованої страви: за вагою (без посуду), рівними шматками, у відсотках або вся страва.",
+    "План на завтра: Ви плануєте меню заздалегідь.",
+    "Калорії від спорту й руху: автоматично з годинника чи телефону через Health Connect або вручну.",
+    "Графік ваги, фото прогресу та звіти в PDF і Excel.",
+    "Бажана вага й безпечний темп її досягнення. Коли Ви її досягнете, застосунок автоматично перейде в режим «Підтримка ваги»."]),
+ ],
+ "tr": [
+  ("Abonelik olmadan", [
+    "Uygulamanın tamamını inceleyebilirsiniz. İlk günlerde, kısa “İlk adımlar” derslerini takip ederken veri girip kaydedebilirsiniz."]),
+  ("Abonelikle · yeni abonelere ilk 7 gün ücretsiz", [
+    "Günlük hesaplayıcı: günün kalori, protein, karbonhidrat, yağ ve tuz değerleri bir bakışta.",
+    "Ürününüzün etiketindeki değerler: bunları elle girersiniz ya da etiketin fotoğrafını çekersiniz, yapay zekâ alanları doldurur.",
+    "Restoran ve kafe: listeden bir yemek, menüdeki kalori ya da tabağın fotoğrafı; yapay zekâ kaloriyi yaklaşık olarak tahmin eder.",
+    "Kalorisi ve makroları hesaplanmış hazır tarifler ve kendi tarifleriniz için size ait bir yemek kitabı.",
+    "Pişmiş yemeğin tamamından porsiyonunuz: ağırlığa göre (kap hariç), eşit parçalar hâlinde, yüzde olarak ya da yemeğin tamamı.",
+    "Yarının planı: menünüzü önceden planlarsınız.",
+    "Spor ve hareketten gelen kaloriler: Health Connect aracılığıyla saatten ya da telefondan otomatik olarak veya elle.",
+    "Kilo grafiği, ilerleme fotoğrafları ve PDF ile Excel raporları.",
+    "İstediğiniz kilo ve ona giden güvenli bir tempo. O kiloya ulaştığınızda uygulama otomatik olarak “Kilo koruma” moduna geçer."]),
+ ],
+ "sr": [
+  ("Bez pretplate", [
+    "Možete da pregledate celu aplikaciju. Prvih dana, dok prolazite kroz kratke lekcije „Prvi koraci“, možete da unosite i čuvate podatke."]),
+  ("Uz pretplatu · prvih 7 dana besplatno za nove pretplatnike", [
+    "Dnevni kalkulator: kalorije, proteini, ugljeni hidrati, masti i so za dan jednim pogledom.",
+    "Vrednosti sa etikete Vašeg proizvoda: prepisujete ih ili fotografišete etiketu, a AI ih popunjava.",
+    "Restoran i kafić: jelo sa liste, kalorije sa jelovnika ili fotografija tanjira na osnovu koje AI približno procenjuje kalorije.",
+    "Gotovi recepti sa izračunatim kalorijama i makronutrijentima i Vaš kuvar za sopstvene recepte.",
+    "Vaša porcija od celog skuvanog jela: po težini (bez posude), na jednake komade, u procentima ili celo jelo.",
+    "Plan za sutra: jelovnik planirate unapred.",
+    "Kalorije od sporta i kretanja: automatski sa sata ili telefona preko aplikacije Health Connect ili ručno.",
+    "Grafikon težine, fotografije napretka i izveštaji u PDF-u i Excelu.",
+    "Željena težina i bezbedan tempo do nje. Kada je dostignete, aplikacija automatski prelazi na „Održavanje“."]),
+ ],
+}

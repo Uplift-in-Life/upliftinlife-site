@@ -141,7 +141,7 @@ NOT_FOUND = {
  "sr": ("Ova stranica ne postoji", "Možda je adresa promenjena. Sve ostalo ćete naći na početnoj strani.", "Na početnu stranu"),
 }
 LEGAL_LANGS = [l for l in LANGS if l in LEGAL]
-for _l, (_a, _b) in MACROLIA.items(): T[_l].update(macrolia_tag=_a, macrolia_txt=_b)
+for _l, _a in MACROLIA.items(): T[_l].update(macrolia_tag=_a)
 for _l, (_a, _b, _c) in STORYBOOK.items(): T[_l].update(storybook_tag=_a, storybook_txt=_b, home_desc=T[_l]["home_desc"].rstrip(".") + ", " + _c + ".")
 for _l, _o in STIEGE.items(): T[_l].update(_o)
 for _l, _o in SERVICES.items(): T[_l].update(_o)
@@ -373,7 +373,7 @@ def apps(lang):
          "tag": t["stiege_tag"], "txt": "", "lists": stiege_lists(lang)},
         {"key": "macrolia", "name": "Macrolia", "bg": "#bfe0cb", "url": macrolia_url(lang), "icon": "macrolia-192.png",
          "phone": (f"macrolia/{lang}-phone.webp", 520, 1106), "shot": (f"macrolia/{lang}.webp", 540, 760),
-         "tag": t["macrolia_tag"], "txt": t["macrolia_txt"], "lists": MACROLIA_GET.get(lang, [])},
+         "tag": t["macrolia_tag"], "txt": "", "lists": MACROLIA_GET[lang]},
         {"key": "storybook", "name": "Enchanted Storybook", "bg": "#b9d3e4", "url": None, "icon": "storybook-256.webp",
          "phone": (f"storybook/{lang}-phone.webp", 520, 1106) if lang in STORYBOOK_SCREENS else None,
          "shot": (f"storybook/{lang if lang in STORYBOOK_SCREENS else 'card'}.webp", 900, 700),
