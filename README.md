@@ -3,7 +3,7 @@
 Company website for Uplift in Life (Macrolia, Stiege), served by GitHub Pages from `docs/` on `main`.
 
 - Never edit the HTML in `docs/`: change the texts or `build.py`, then run `python3 build.py`.
-- Texts: home page in `build.py` (de, en, bg) and `texts_i18n.py`, Stiege in `texts_stiege.py`, services in `texts_services.py` (videos and print design are shown only with `DESIGN_SERVICES_ON` in `build.py`), Terms and Privacy in `legal_texts.py` (1:1 from the app).
+- Texts: home page in `build.py` (de, en, bg) and `texts_i18n.py`, Stiege in `texts_stiege.py`, services in `texts_services.py` (`SERVICES_ON` in `build.py` shows the section, `DESIGN_SERVICES_ON` adds social media, videos and print design), Terms and Privacy in `legal_texts.py` (1:1 from the app).
 - `STAGE` in `build.py` says how far each app is (soon, pre, live) and changes labels and buttons in all languages.
 - These addresses must never change: `/stiege/terms/`, `/stiege/privacy/`, `/stiege/config.json` (the app uses them) and `/stiege/flyer/` (printed QR code).
 

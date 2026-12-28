@@ -30,8 +30,11 @@ MACROLIA_VIDEO = {
 }
 # Off: no button anywhere. Turn on only after a person has really opened all three addresses.
 MACROLIA_VIDEO_ON = False
-# The services "promotional videos" and "print design" (the last two in texts_services.py). Off: five services are shown.
-# Turn on only after the company is registered for this work and Jordanka has said yes.
+# The services section on the home page and its link at the bottom of every page. False: neither is shown.
+SERVICES_ON = True
+# The services "social media", "promotional videos" and "print design" (the last three in texts_services.py) need a second
+# trade registration (advertising agency), and offering them already counts. False: the other four are shown.
+# Turn on only after that registration and Jordanka's yes.
 DESIGN_SERVICES_ON = False
 STIEGE_PLAY = "https://play.google.com/store/apps/details?id=app.stiege"
 CITY = {"de": "Wien", "en": "Vienna", "bg": "Виена", "es": "Viena", "fr": "Vienne", "it": "Vienna", "pl": "Wiedeń", "nl": "Wenen", "ro": "Viena", "el": "Βιέννη", "ru": "Вена", "uk": "Відень", "tr": "Viyana", "sr": "Beč"}
@@ -329,7 +332,7 @@ def page(lang, path, title, desc, body, langs_only=None, extra=""):
 <header><a class="brand" href="{up}{PREFIX[lang]}">{logo}</a><details class="lang"><summary>🌐 {LANG_NAME[lang]} ▾</summary><div>{langs}</div></details></header>
 <div class="hint" id="hint" hidden><span></span><a></a><button type="button" aria-label="×">×</button></div>
 {body}
-<footer><div class="flogo"><picture><source srcset="{up}img/uil-symbol-dark.svg" media="(prefers-color-scheme:dark)"><img src="{up}img/uil-symbol.svg" alt="" width="29" height="28"></picture><span>© <span id="yr">2026</span> Uplift in Life · {CITY[lang]}</span></div><div><a href="{up}{PREFIX[lang]}">{t['home']}</a> · {"".join(f'<a href="{app_url(a, lang, up)}">{esc(a["name"])}</a> · ' for a in apps(lang) if a["url"])}<a href="{up}{PREFIX[lang]}#services">{t['svc_nav']}</a> · <a href="{up}{PREFIX[lang]}impressum/">{t['imprint']}</a></div></footer>
+<footer><div class="flogo"><picture><source srcset="{up}img/uil-symbol-dark.svg" media="(prefers-color-scheme:dark)"><img src="{up}img/uil-symbol.svg" alt="" width="29" height="28"></picture><span>© <span id="yr">2026</span> Uplift in Life · {CITY[lang]}</span></div><div><a href="{up}{PREFIX[lang]}">{t['home']}</a> · {"".join(f'<a href="{app_url(a, lang, up)}">{esc(a["name"])}</a> · ' for a in apps(lang) if a["url"])}{f'<a href="{up}{PREFIX[lang]}#services">{t["svc_nav"]}</a> · ' if SERVICES_ON else ""}<a href="{up}{PREFIX[lang]}impressum/">{t['imprint']}</a></div></footer>
 </div>
 {extra}{PAGE_JS}</body>
 </html>
@@ -422,7 +425,11 @@ def card(lang, a, up, more=""):
 def home(lang):
     t = T[lang]; up = "../" * PREFIX[lang].count("/")
     vals = "".join(f"<div><h3>{esc(a)}</h3><p>{esc(b)}</p></div>" for a, b in t["values"])
-    svcs = "".join(f"<details><summary>{ICONS[i]}<h3>{esc(a)}</h3></summary><p>{esc(b)}</p></details>" for i, (a, b) in enumerate(t["svc"][:None if DESIGN_SERVICES_ON else -2]))
+    svcs = "".join(f"<details><summary>{ICONS[i]}<h3>{esc(a)}</h3></summary><p>{esc(b)}</p></details>" for i, (a, b) in enumerate(t["svc"][:None if DESIGN_SERVICES_ON else -3]))
+    services = "" if not SERVICES_ON else f"""
+<section id="services"><div class="eyebrow">{esc(t['svc_eyebrow'])}</div><h2 style="margin-top:8px">{esc(t['svc_h2'])}</h2><p class="lead">{esc(t['svc_lead'])}</p>
+<div class="svc">{svcs}</div>
+<div class="cta"><p>{esc(t['svc_cta'])}</p><a class="btn" href="mailto:support@upliftinlife.com">{esc(t['svc_btn'])}</a></div></section>"""
     vbtn, vdlg = macrolia_video(lang)
     cards = "\n".join(card(lang, a, up, vbtn if a["key"] == "macrolia" else "") for a in apps(lang))
     body = f"""<section class="hero duo{' wide' if sum(bool(a['phone']) for a in apps(lang)) > 2 else ''}"><div><div class="eyebrow">{esc(t['home_eyebrow'])}</div><h1>{esc(t['home_h1'])}</h1><p class="lead">{esc(t['home_lead'])}</p></div>
@@ -430,10 +437,7 @@ def home(lang):
 <section><h2>{esc(t['apps_h2'])}</h2><div class="apps">
 {cards}
 </div></section>
-<section><h2>{esc(t['values_h2'])}</h2><div class="grid3">{vals}</div></section>
-<section id="services"><div class="eyebrow">{esc(t['svc_eyebrow'])}</div><h2 style="margin-top:8px">{esc(t['svc_h2'])}</h2><p class="lead">{esc(t['svc_lead'])}</p>
-<div class="svc">{svcs}</div>
-<div class="cta"><p>{esc(t['svc_cta'])}</p><a class="btn" href="mailto:support@upliftinlife.com">{esc(t['svc_btn'])}</a></div></section>"""
+<section><h2>{esc(t['values_h2'])}</h2><div class="grid3">{vals}</div></section>{services}"""
     return page(lang, "", t["home_title"], t["home_desc"], body, extra=vdlg)
 
 # A partner's QR code or the flyer may open this page with ?code=IVAN24 and/or ?utm_source=flyer. Both go on to the Google
