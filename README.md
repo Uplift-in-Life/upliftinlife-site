@@ -16,4 +16,4 @@ Company website for Uplift in Life (Macrolia, Stiege), served by GitHub Pages fr
 
 ## A new app on the home page
 
-One entry in `apps()` in `build.py` (the comment above it explains the fields), its stage in `STAGE`, its texts in `texts_home.py`, its pictures in `docs/img/`. The phones at the top, the cards and the footer links follow by themselves.
+One entry in `apps()` in `build.py` (the comment above it explains the fields), its stage in `STAGE`, its texts in `texts_home.py`, what the user gets (behind the arrow) in `texts_get.py`, its pictures in `docs/img/`. The phones at the top, the cards and the footer links follow by themselves.

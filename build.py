@@ -9,6 +9,7 @@ import html, json, os
 from texts_i18n import T_EXTRA
 from texts_stiege import STIEGE
 from texts_home import MACROLIA, HINT, VIDEO, STORYBOOK
+from texts_get import GET, STIEGE_GET, MACROLIA_GET
 from legal_texts import LEGAL
 from texts_services import SERVICES
 import re
@@ -39,7 +40,7 @@ T = {
   "more": "Mehr erfahren",
   "values_h2": "Wofür wir stehen",
   "values": [("Einfach", "Vom ersten Tag an verständlich, ohne Anleitung."),
-             ("Ohne Werbung", "Keine Werbung, keine Tricks, keine ständigen Kaufaufforderungen."),
+             ("Ohne Werbung", "Keine Tricks und keine ständigen Kaufaufforderungen."),
              ("Viele Sprachen", "Menü und Erklärungen in 14 Sprachen.")],
   "imp_title": "Impressum",
   "imp_body": "<p><b>Uplift in Life</b><br>Stolberggasse 31–33/1/14<br>1050 Wien, Österreich<br><a href=\"mailto:support@upliftinlife.com\">support@upliftinlife.com</a></p><p>Die vollständigen Angaben zum Unternehmen (Firmenbuch, UID) werden nach der Gründung im Jänner 2027 ergänzt.</p>",
@@ -58,7 +59,7 @@ T = {
   "more": "Learn more",
   "values_h2": "What we stand for",
   "values": [("Simple", "Clear from day one, no manual needed."),
-             ("No ads", "No ads, no tricks, no constant requests to pay."),
+             ("No ads", "No tricks and no constant requests to pay."),
              ("Many languages", "Menus and explanations in 14 languages.")],
   "imp_title": "Legal notice",
   "imp_body": "<p><b>Uplift in Life</b><br>Stolberggasse 31–33/1/14<br>1050 Vienna, Austria<br><a href=\"mailto:support@upliftinlife.com\">support@upliftinlife.com</a></p><p>Full company details (register number, VAT ID) will be added after the company is founded in January 2027.</p>",
@@ -77,7 +78,7 @@ T = {
   "more": "Научете повече",
   "values_h2": "В какво вярваме",
   "values": [("Лесно", "Приложенията са ясни още от първия ден, без нужда от упътване."),
-             ("Без реклами", "Без реклами, без трикове, без постоянни покани за плащане."),
+             ("Без реклами", "Без трикове и без постоянни покани за плащане."),
              ("Много езици", "Меню и обяснения на 14 езика.")],
   "imp_title": "Impressum",
   "imp_body": "<p><b>Uplift in Life</b><br>Stolberggasse 31–33/1/14<br>1050 Виена, Австрия<br><a href=\"mailto:support@upliftinlife.com\">support@upliftinlife.com</a></p><p>Пълните данни на фирмата (фирмен регистър, ДДС номер) ще бъдат добавени след регистрацията ѝ през януари 2027.</p>",
@@ -186,11 +187,28 @@ section{padding-block:34px}
 .phones.many{--g:14px;gap:var(--g);align-items:flex-start;aspect-ratio:auto;padding:26px 24px}
 .phones.many>*{flex:0 1 calc((100% - var(--g)*(var(--n) - 1))/var(--n));max-width:190px}
 .phones img{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 18px rgba(30,45,50,.22))}
-.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.apps{align-items:start;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px}
 .card .top{display:flex;gap:14px;align-items:center}
 .card img{width:64px;height:64px;border-radius:16px}
-.card .tag{color:var(--mut);font-size:15px;margin:0}
+.card h3{margin:0 0 4px;font-size:20px;line-height:1.25}
+.goal{font-size:20px;line-height:1.35;font-weight:700;color:var(--ink);text-wrap:pretty}
+.shero .goal{font-size:clamp(20px,2.6vw,25px);margin:0 0 10px}
+.get{border-block:1px solid var(--line)}
+.get summary{display:flex;align-items:center;gap:12px;min-height:52px;cursor:pointer;list-style:none;font-weight:700;color:var(--brand)}
+.get summary::-webkit-details-marker{display:none}
+.get summary{position:relative}
+.get summary::after{content:"";flex:none;margin-left:auto;width:36px;height:36px;border-radius:50%;background:var(--brand)}
+.get summary::before{content:"";position:absolute;right:12.5px;top:50%;width:8px;height:8px;margin-top:-7px;border:solid var(--bg);border-width:0 3px 3px 0;transform:rotate(45deg);transition:transform .2s}
+.get[open] summary::before{transform:translateY(5px) rotate(225deg)}
+.get[open]{padding-bottom:14px}
+.get h4{margin:12px 0 4px;font-size:16px}
+.ticks{list-style:none;margin:0;padding:0;font-size:16px;line-height:1.45}
+.ticks li{position:relative;padding:4px 0 4px 26px}
+.ticks li::before{content:"";position:absolute;left:4px;top:9px;width:7px;height:12px;border:solid var(--brand);border-width:0 2.5px 2.5px 0;transform:rotate(42deg)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.plans>div{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px}
+.plans>div+div{border:2px solid var(--brand)}
 .card p{margin:0}
 .pill{display:inline-block;font-size:13px;font-weight:700;color:var(--brand);background:var(--tint);border-radius:999px;padding:3px 10px;align-self:flex-start}
 .btn{display:inline-block;margin-top:auto;align-self:flex-start;background:var(--brand);color:#fff;text-decoration:none;font-weight:700;border-radius:12px;padding:10px 16px}
@@ -238,7 +256,7 @@ footer a{color:var(--mut)}
 .hint button{margin-left:auto;width:40px;height:40px;border:0;border-radius:50%;background:none;color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
 .card .shot{display:block;border-radius:14px;overflow:hidden;aspect-ratio:9/7}
 .card .shot img{width:100%;height:auto;border-radius:0}
-.btns{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px}
+.btns{margin-top:4px;display:flex;flex-wrap:wrap;gap:10px}
 .btns .btn{margin-top:0}
 .btn.sec{background:transparent;color:var(--brand);border:2px solid var(--brand);padding:8px 14px}
 .vdlg{padding:0;border:0;border-radius:18px;background:#000;width:min(92vw,calc(86vh*9/16));max-height:94vh;overflow:visible}
@@ -341,7 +359,9 @@ d.addEventListener("close",function(){{v.pause()}});}})();
 # <lang>-phone (520 px wide, frame included, transparent corners), a card picture (shown 9:7 from its top edge), an icon.
 #   key: name in STAGE; bg: its colour behind the phones; url: address, {up} = top folder, {p} = language folder, None =
 #   no page yet (no button and no link); phone: None = no real screen in this language yet (never show another language's);
-#   tag, txt: the two sentences of the card in this language
+#   tag: the goal, one sentence, the leading text of the card;
+#   txt: a sentence behind the arrow, or ""; lists: [(heading, lines), …] behind the arrow, always saying what is free and
+#   what needs a subscription
 # Languages in which we have the real start screen of Enchanted Storybook; the others show its icon in the card.
 STORYBOOK_SCREENS = {"bg"}
 
@@ -350,15 +370,21 @@ def apps(lang):
     return [
         {"key": "stiege", "name": "Stiege", "bg": "#f8e7c8", "url": "{up}{p}stiege/", "icon": "stiege-256.webp",
          "phone": (f"stiege/{lang}/phone.webp", 520, 1100), "shot": (f"stiege/{lang}/card.webp", 900, 700),
-         "tag": t["stiege_tag"], "txt": t["stiege_txt"]},
+         "tag": t["stiege_tag"], "txt": "", "lists": stiege_lists(lang)},
         {"key": "macrolia", "name": "Macrolia", "bg": "#bfe0cb", "url": macrolia_url(lang), "icon": "macrolia-192.png",
          "phone": (f"macrolia/{lang}-phone.webp", 520, 1106), "shot": (f"macrolia/{lang}.webp", 540, 760),
-         "tag": t["macrolia_tag"], "txt": t["macrolia_txt"]},
+         "tag": t["macrolia_tag"], "txt": t["macrolia_txt"], "lists": MACROLIA_GET.get(lang, [])},
         {"key": "storybook", "name": "Enchanted Storybook", "bg": "#b9d3e4", "url": None, "icon": "storybook-256.webp",
          "phone": (f"storybook/{lang}-phone.webp", 520, 1106) if lang in STORYBOOK_SCREENS else None,
          "shot": (f"storybook/{lang if lang in STORYBOOK_SCREENS else 'card'}.webp", 900, 700),
-         "tag": t["storybook_tag"], "txt": t["storybook_txt"]},
+         "tag": t["storybook_tag"], "txt": t["storybook_txt"], "lists": []},
     ]
+
+def stiege_lists(lang):
+    free_h, free, sub = STIEGE_GET[lang]
+    return [(free_h, free), (GET[lang][1], sub)]
+
+def ticks(lines): return '<ul class="ticks">' + "".join(f"<li>{tx(x)}</li>" for x in lines) + "</ul>"
 
 def app_url(a, lang, up): return a["url"] and a["url"].replace("{up}", up).replace("{p}", PREFIX[lang])
 
@@ -377,7 +403,9 @@ def card(lang, a, up, more=""):
     img = f'<img src="{up}img/{src}" alt="" width="{w}" height="{h}">'
     pic = f'<a class="shot" href="{url}" tabindex="-1" aria-hidden="true">{img}</a>' if url else f'<span class="shot">{img}</span>'
     btns = (f'<a class="btn" href="{url}">{esc(T[lang]["more"])}</a>' if url else "") + more
-    return f"""<div class="card">{pic}<div class="top"><img src="{up}img/{a['icon']}" alt="" width="64" height="64"><div><h3>{esc(a['name'])}</h3><p class="tag">{tx(a['tag'])}</p></div></div><span class="pill">{esc(stage_label(a['key'], lang))}</span><p>{esc(a['txt'])}</p>{f'<div class="btns">{btns}</div>' if btns else ""}</div>"""
+    inner = (f"<p>{esc(a['txt'])}</p>" if a["txt"] else "") + "".join(f"<h4>{esc(h)}</h4>{ticks(x)}" for h, x in a["lists"])
+    get = f'<details class="get"><summary>{esc(GET[lang][0])}</summary>{inner}</details>'
+    return f"""<div class="card">{pic}<div class="top"><img src="{up}img/{a['icon']}" alt="" width="64" height="64"><div><h3>{esc(a['name'])}</h3><span class="pill">{esc(stage_label(a['key'], lang))}</span></div></div><p class="goal">{tx(a['tag'])}</p>{get}{f'<div class="btns">{btns}</div>' if btns else ""}</div>"""
 
 def home(lang):
     t = T[lang]; up = "../" * PREFIX[lang].count("/")
@@ -417,13 +445,14 @@ def stiege(lang):
     t = T[lang]; up = "../" * (PREFIX[lang] + "stiege/").count("/")
     feats = "".join(f"<div><h3>{esc(a)}</h3><p>{esc(b)}</p></div>" for a, b in t["s_feat"])
     shots = "".join(f'<li><a href="{up}img/stiege/{lang}/{i}.webp"><img src="{up}img/stiege/{lang}/{i}.webp" alt="" width="720" height="1105" loading="lazy"><span>{tx(c)}</span></a></li>' for i, c in enumerate(t["s_shots"], 1))
+    plans = "".join(f"<div><h3>{esc(h)}</h3>{ticks(x)}</div>" for h, x in stiege_lists(lang))
     prices = "".join(f"<li><b>{esc(a)}</b>{esc(b)}</li>" for a, b in t["s_prices"])
     eyebrow = f"""<div class="eyebrow">{esc(t['soon'])}</div>""" if STAGE["stiege"] == "soon" else ""
     btn = play_button(lang)
-    body = f"""<section class="hero shero"><img src="{up}img/stiege-256.webp" alt="Stiege" width="160" height="160"><div>{eyebrow}<h1>{tx(t['s_h1'])}</h1><p class="lead">{tx(t['s_lead'])}</p><p class="adult">{esc(t['s_adult'])}</p>{btn}</div></section>
+    body = f"""<section class="hero shero"><img src="{up}img/stiege-256.webp" alt="Stiege" width="160" height="160"><div>{eyebrow}<h1>{tx(t['s_h1'])}</h1><p class="goal">{tx(t['stiege_tag'])}</p><p class="lead">{tx(t['s_lead'])}</p><p class="adult">{esc(t['s_adult'])}</p>{btn}</div></section>
 <section><h2>{esc(t['s_shots_h2'])}</h2><ul class="shots">{shots}</ul></section>
 <section><h2>{esc(t['s_feat_h2'])}</h2><div class="grid3">{feats}</div></section>
-<section><h2>{esc(t['s_free_h2'])}</h2><p>{esc(t['s_free_txt'])}</p><p>{esc(t['s_sub_txt'])}</p><ul class="prices">{prices}</ul><p class="small">{esc(t['s_price_note'])}</p>{btn}</section>
+<section><h2>{esc(GET[lang][0])}</h2><div class="plans">{plans}</div><ul class="prices">{prices}</ul><p class="small">{esc(GET[lang][2])} {esc(t['s_price_note'])}</p>{btn}</section>
 <section><div class="box"><h2>{esc(t['s_name'])}</h2><p>{esc(t['s_name_txt'])}</p></div></section>
 <section><p class="note">{esc(t['s_note'])}</p><p class="note">{esc(t['s_contact'])} <a href="mailto:support@upliftinlife.com">support@upliftinlife.com</a><br>{legal_links(lang, up)}</p></section>"""
     return page(lang, "stiege/", t["s_title"], t["s_desc"], body, extra=PASS_ON)
