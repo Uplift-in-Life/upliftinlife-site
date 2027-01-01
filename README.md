@@ -14,6 +14,10 @@ Company website for Uplift in Life (Macrolia, Stiege), served by GitHub Pages fr
 - No counts that can change with the content (tasks, topics, words, mock exams) in the texts. The limit of 30 AI evaluations a month and the prices must be stated and must match the app.
 - `docs/img/storybook/`: Enchanted Storybook. `<lang>-phone.webp` (top of the home page) and `<lang>.webp` (card) show its real start screen in all 14 languages, from the Enchanted Storybook project. A language that is not in `STORYBOOK_SCREENS` shows the icon (`card.webp`) and two phones at the top.
 
+## Videos
+
+`VIDEOS` in `build.py`: one line per app and language, only for a film that is approved with its voice and true today. Stiege's films are in `docs/video/` (`stiege-<lang>.mp4`, its still picture `stiege-<lang>.jpg`); Macrolia's stay on macrolia.app. Keep an address that was published: people share it.
+
 ## A new app on the home page
 
 One entry in `apps()` in `build.py` (the comment above it explains the fields), its stage in `STAGE`, its texts in `texts_home.py`, what the user gets (behind the arrow) in `texts_get.py`, its pictures in `docs/img/`. The phones at the top, the cards and the footer links follow by themselves.
