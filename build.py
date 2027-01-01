@@ -28,6 +28,8 @@ STAGE = {"stiege": "soon", "macrolia": "soon", "storybook": "soon"}
 VIDEOS = {
  "stiege": {
   "bg": ("{up}video/stiege-bg.mp4", "Stiege – видео", True),
+  "de": ("{up}video/stiege-de.mp4", "Stiege – Video", True),
+  "en": ("{up}video/stiege-en.mp4", "Stiege – video", True),
  },
  "macrolia": {
   "bg": ("https://macrolia.app/video/broshura-bg-0101.mp4", "Macrolia – видео", False),
