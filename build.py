@@ -21,15 +21,20 @@ ORDER = list(LANG_NAME)
 # How far each app is: "soon", "pre" (pre-registration open) or "live". One word per app changes its label and button
 # in all 14 languages. Publish a change only after Google Play really shows the app that way.
 STAGE = {"stiege": "soon", "macrolia": "soon", "storybook": "soon"}
-# Macrolia's video, only for a language whose film is approved: (address, name of the pop-up for screen readers).
-# A .jpg of the same name beside the film is its still picture. No entry: no button in that language.
-MACROLIA_VIDEO = {
- "bg": ("https://macrolia.app/video/broshura-bg-2612.mp4", "Macrolia – видео"),
- "de": ("https://macrolia.app/video/broshura-de-2712.mp4", "Macrolia – Video"),
- "en": ("https://macrolia.app/video/broshura-en-2712.mp4", "Macrolia – video"),
+# The video brochures, only in a language whose film Dani has approved with its voice: (address, name of the pop-up for
+# screen readers, True if the film is wide). {up} = the top folder of the site. A .jpg of the same name beside the film is
+# its still picture. No entry: no button in that language. Only films that are true today: while Stiege is not in Google
+# Play, neither "now in Google Play" nor "pre-register" may be here (see STAGE).
+VIDEOS = {
+ "stiege": {
+  "bg": ("{up}video/stiege-bg.mp4", "Stiege – видео", True),
+ },
+ "macrolia": {
+  "bg": ("https://macrolia.app/video/broshura-bg-0101.mp4", "Macrolia – видео", False),
+  "de": ("https://macrolia.app/video/broshura-de-2712.mp4", "Macrolia – Video", False),
+  "en": ("https://macrolia.app/video/broshura-en-2712.mp4", "Macrolia – video", False),
+ },
 }
-# False: no button anywhere. All three films were opened and played through on 28.12.2026.
-MACROLIA_VIDEO_ON = True
 # The services section on the home page and its link at the bottom of every page. False: neither is shown.
 SERVICES_ON = True
 # The services "social media", "promotional videos" and "print design" (the last three in texts_services.py) need a second
@@ -271,6 +276,7 @@ footer a{color:var(--mut)}
 .btns .btn{margin-top:0}
 .btn.sec{background:transparent;color:var(--brand);border:2px solid var(--brand);padding:8px 14px}
 .vdlg{padding:0;border:0;border-radius:18px;background:#000;width:min(92vw,calc(86vh*9/16));max-height:94vh;overflow:visible}
+.vdlg.wide{width:min(92vw,calc(86vh*16/9),1100px)}.vdlg.wide video{aspect-ratio:16/9}
 .vdlg::backdrop{background:rgba(10,20,30,.78)}
 .vdlg video{display:block;width:100%;aspect-ratio:9/16;max-height:94vh;border-radius:18px;background:#000}
 .vdlg .x{position:absolute;top:-14px;right:-14px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:#111;font-size:26px;line-height:40px;cursor:pointer;z-index:1}
@@ -353,19 +359,20 @@ ICONS = [  # in the order of the services: mobile app, website, booking, custom 
  _SV + '<rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 2.5v3M12 2.5v3M16 2.5v3M7.5 17.5l3-4 2.5 2.5 1.5-1.5 2 3zM15.5 10.5h.01"/></svg>',
 ]
 
-def macrolia_video(lang):
+def video(app, lang, up):
     """The button and the pop-up player; the file loads only after the tap, without JavaScript the button opens the file."""
-    if not MACROLIA_VIDEO_ON or lang not in MACROLIA_VIDEO: return "", ""
-    v, name = MACROLIA_VIDEO[lang]
+    if lang not in VIDEOS.get(app, {}): return "", ""
+    src, name, wide = VIDEOS[app][lang]; v = src.replace("{up}", up)
     watch, close = VIDEO[lang]
-    btn = f'<a class="btn sec" href="{esc(v)}" id="mplay">▶ {esc(watch)}</a>'
-    return btn, f"""<dialog id="mvid" class="vdlg" aria-label="{esc(name)}"><button type="button" class="x" aria-label="{esc(close)}">×</button><video controls playsinline preload="none" data-src="{esc(v)}"></video></dialog>
-<script>
-(function(){{var d=document.getElementById("mvid"),v=d.querySelector("video");
-document.getElementById("mplay").addEventListener("click",function(e){{e.preventDefault();if(!v.src){{v.poster=v.dataset.src.replace(/mp4$/,"jpg");v.src=v.dataset.src}}d.showModal();v.play().catch(function(){{}})}});
-d.addEventListener("click",function(e){{if(e.target===d||e.target.className==="x")d.close()}});
-d.addEventListener("close",function(){{v.pause()}});
-v.addEventListener("loadedmetadata",function(){{if(v.videoWidth>v.videoHeight){{d.style.width="min(92vw,960px)";v.style.aspectRatio=v.videoWidth+"/"+v.videoHeight}}}});}})();
+    btn = f'<a class="btn sec" href="{esc(v)}" data-film="film-{app}">▶ {esc(watch)}</a>'
+    return btn, f"""<dialog id="film-{app}" class="vdlg{' wide' if wide else ''}" aria-label="{esc(name)}"><button type="button" class="x" aria-label="{esc(close)}">×</button><video controls playsinline preload="none" data-src="{esc(v)}"></video></dialog>
+"""
+
+VIDEO_JS = """<script>
+document.querySelectorAll("[data-film]").forEach(function(b){var d=document.getElementById(b.dataset.film),v=d.querySelector("video");
+b.addEventListener("click",function(e){e.preventDefault();if(!v.src){v.poster=v.dataset.src.replace(/mp4$/,"jpg");v.src=v.dataset.src}d.showModal();v.play().catch(function(){})});
+d.addEventListener("click",function(e){if(e.target===d||e.target.className==="x")d.close()});
+d.addEventListener("close",function(){v.pause()})});
 </script>
 """
 
@@ -430,15 +437,16 @@ def home(lang):
 <section id="services"><div class="eyebrow">{esc(t['svc_eyebrow'])}</div><h2 style="margin-top:8px">{esc(t['svc_h2'])}</h2><p class="lead">{esc(t['svc_lead'])}</p>
 <div class="svc">{svcs}</div>
 <div class="cta"><p>{esc(t['svc_cta'])}</p><a class="btn" href="mailto:support@upliftinlife.com">{esc(t['svc_btn'])}</a></div></section>"""
-    vbtn, vdlg = macrolia_video(lang)
-    cards = "\n".join(card(lang, a, up, vbtn if a["key"] == "macrolia" else "") for a in apps(lang))
+    films = {a["key"]: video(a["key"], lang, up) for a in apps(lang)}
+    cards = "\n".join(card(lang, a, up, films[a["key"]][0]) for a in apps(lang))
+    players = "".join(d for _, d in films.values())
     body = f"""<section class="hero duo{' wide' if sum(bool(a['phone']) for a in apps(lang)) > 2 else ''}"><div><div class="eyebrow">{esc(t['home_eyebrow'])}</div><h1>{esc(t['home_h1'])}</h1><p class="lead">{esc(t['home_lead'])}</p></div>
 {phones(lang, up)}</section>
 <section><h2>{esc(t['apps_h2'])}</h2><div class="apps">
 {cards}
 </div></section>
 <section><h2>{esc(t['values_h2'])}</h2><div class="grid3">{vals}</div></section>{services}"""
-    return page(lang, "", t["home_title"], t["home_desc"], body, extra=vdlg)
+    return page(lang, "", t["home_title"], t["home_desc"], body, extra=players + VIDEO_JS if players else "")
 
 # A partner's QR code or the flyer may open this page with ?code=IVAN24 and/or ?utm_source=flyer. Both go on to the Google
 # Play link and to the other languages of the page. The app reads only "code" (InstallReferral.kt); it is the partner's
@@ -464,14 +472,14 @@ def stiege(lang):
     plans = "".join(f"<div><h3>{esc(h)}</h3>{ticks(x)}</div>" for h, x in stiege_lists(lang))
     prices = "".join(f"<li><b>{esc(a)}</b>{esc(b)}</li>" for a, b in t["s_prices"])
     eyebrow = f"""<div class="eyebrow">{esc(t['soon'])}</div>""" if STAGE["stiege"] == "soon" else ""
-    btn = play_button(lang)
-    body = f"""<section class="hero shero"><img src="{up}img/stiege-256.webp" alt="Stiege" width="160" height="160"><div>{eyebrow}<h1>{tx(t['s_h1'])}</h1><p class="goal">{tx(t['stiege_tag'])}</p><p class="lead">{tx(t['s_lead'])}</p><p class="adult">{esc(t['s_adult'])}</p>{btn}</div></section>
+    btn = play_button(lang); vbtn, vdlg = video("stiege", lang, up)
+    body = f"""<section class="hero shero"><img src="{up}img/stiege-256.webp" alt="Stiege" width="160" height="160"><div>{eyebrow}<h1>{tx(t['s_h1'])}</h1><p class="goal">{tx(t['stiege_tag'])}</p><p class="lead">{tx(t['s_lead'])}</p><p class="adult">{esc(t['s_adult'])}</p>{btn}{vbtn}</div></section>
 <section><h2>{esc(t['s_shots_h2'])}</h2><ul class="shots">{shots}</ul></section>
 <section><h2>{esc(t['s_feat_h2'])}</h2><div class="grid3">{feats}</div></section>
 <section><h2>{esc(GET[lang][0])}</h2><div class="plans">{plans}</div><ul class="prices">{prices}</ul><p class="small">{esc(GET[lang][2])} {esc(t['s_price_note'])}</p>{btn}</section>
 <section><div class="box"><h2>{esc(t['s_name'])}</h2><p>{esc(t['s_name_txt'])}</p></div></section>
 <section><p class="note">{esc(t['s_note'])}</p><p class="note">{esc(t['s_contact'])} <a href="mailto:support@upliftinlife.com">support@upliftinlife.com</a><br>{legal_links(lang, up)}</p></section>"""
-    return page(lang, "stiege/", t["s_title"], t["s_desc"], body, extra=PASS_ON)
+    return page(lang, "stiege/", t["s_title"], t["s_desc"], body, extra=PASS_ON + (vdlg + VIDEO_JS if vdlg else ""))
 
 def flyer():
     """/stiege/flyer/ is printed as a QR code on the German flyer, so this address must work forever."""
